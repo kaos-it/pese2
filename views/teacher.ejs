@@ -71,8 +71,129 @@
                 overflow: visible !important;
             }
         }
+        body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top center, #fdfcfb 0%, #ede7e4 65%, #e6dfdc 100%);
+    color: #1f1a1d;
+    -webkit-font-smoothing: antialiased;
+}
+
+.brand-header-bg {
+    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.surface-card {
+    background-color: #ffffff;
+    border: 1px solid #e6ddd9;
+    border-radius: 1rem;
+    box-shadow: 0 12px 28px -6px rgba(31, 26, 29, 0.06), 0 4px 10px -3px rgba(31, 26, 29, 0.03);
+}
+
+.input-field {
+    width: 100%;
+    background-color: #f8f6f5;
+    border: 1px solid #d8cdc7;
+    border-radius: 0.65rem;
+    padding: 0.65rem 0.875rem;
+    font-size: 0.875rem;
+    color: #1f1a1d;
+    transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+    color: #9e9296;
+}
+
+.input-field:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #7f1d1d;
+    box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.12);
+}
+
+select.input-field {
+    cursor: pointer;
+    background-color: #f8f6f5;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 0.65rem;
+    box-shadow: 0 4px 12px rgba(72, 19, 34, 0.22);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #7f1d1d 0%, #581629 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(72, 19, 34, 0.28);
+}
+
+.btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff !important;
+    }
+}
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1f1a1d;
+    -webkit-font-smoothing: antialiased;
+}
+
+.brand-header-bg {
+    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
     </style>
+
 </head>
+
+<header class="bg-[#fffdfb]/95 backdrop-blur border-b border-[#dfd4ce] sticky top-0 z-20">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
+        <div class="flex items-center gap-3">
+            <a href="/index" class="px-3.5 h-10 rounded-lg brand-header-bg flex items-center justify-center text-white font-extrabold text-xs tracking-wider shadow-xs">
+                <span class="relative z-10">LDPTM</span>
+            </a>
+            <div class="border-l border-[#dfd4ce] pl-3">
+                <h1 class="font-bold text-base sm:text-lg text-[#1f1a1d] leading-tight">İnzibati Heyət Paneli</h1>
+                <p class="text-xs text-[#7f1d1d] font-medium">Lənkəran Dövlət Peşə Təhsil Mərkəzi</p>
+            </div>
+        </div>
+
+        <nav class="flex items-center gap-2">
+            <a href="/admin" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-[#7f1d1d] border border-rose-200 hover:bg-rose-100 transition">
+                İnzibati Heyət
+            </a>
+            <a href="/index" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[#dfd4ce] bg-[#fffdfb] text-[#43393d] hover:bg-[#faf7f5] transition">
+                Ana Səhifə
+            </a>
+        </nav>
+    </div>
+</header>
 <body class="min-h-screen py-6 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto space-y-6">
         <!-- Başlıq -->
@@ -159,6 +280,7 @@
             </div>
         </main>
     </div>
+
 
     <script>
         const API_BASE = '/api/records';
