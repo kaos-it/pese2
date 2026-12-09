@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-base: #ece6e3;
+    --surface: #fffdfb;
+    --surface-subtle: #faf7f5;
+    --border-soft: #dfd4ce;
+    --border-medium: #cbbab1;
+    --text-primary: #1f1a1d;
+    --text-secondary: #43393d;
+    --text-muted: #75686d;
+    --bordo-deep: #481322;
+    --bordo-main: #5c1d2e;
+    --bordo-accent: #7f1d1d;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    background: linear-gradient(160deg, #e7dfdb 0%, #f4efed 52%, #ebe3df 100%);
+    min-height: 100vh;
+}
+
+.brand-header-bg {
+    background: linear-gradient(135deg, #3f0f1d 0%, #5c1d2e 55%, #7f1d1d 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-header-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+}
+
+.surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 1rem;
+    box-shadow:
+        0 10px 25px -12px rgba(72, 19, 34, 0.14),
+        0 2px 6px -1px rgba(31, 26, 29, 0.05);
+}
+
+.surface-card-interactive {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.surface-card-interactive:hover {
+    transform: translateY(-3px);
+    border-color: #7f1d1d;
+    box-shadow:
+        0 18px 34px -12px rgba(72, 19, 34, 0.22),
+        0 4px 10px -2px rgba(127, 29, 29, 0.12);
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--border-medium);
+    background-color: var(--surface-subtle);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    background-color: var(--surface);
+    border-color: var(--bordo-accent);
+    box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.14);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #5c1d2e 0%, #7f1d1d 100%);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 0.65rem;
+    transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    box-shadow: 0 6px 14px -4px rgba(92, 29, 46, 0.42);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.07);
+}
+
+.btn-primary:active {
+    transform: scale(0.99);
+}
+
+@media print {
+    header, footer, .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+    .surface-card {
+        box-shadow: none;
+        border: 1px solid #d6c7c2;
+        background: #ffffff;
+    }
+    body.printing-single .record-card:not(.print-target) {
+        display: none !important;
+    }
+    body.printing-single .record-card.print-target {
+        display: block !important;
+        break-inside: avoid;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top center, #fdfcfb 0%, #ede7e4 65%, #e6dfdc 100%);
+    color: #1f1a1d;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* LDPTM və İH loqolarının tünd bordo fonu */
+.brand-header-bg {
+    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Mərkəzdəki 2 əsas ağ kartın dizaynı */
+.surface-card {
+    background-color: #ffffff;
+    border: 1px solid #e6ddd9;
+    border-radius: 1rem; /* 16px */
+    box-shadow: 0 12px 28px -6px rgba(31, 26, 29, 0.06), 0 4px 10px -3px rgba(31, 26, 29, 0.03);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.surface-card-interactive:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 35px -8px rgba(72, 19, 34, 0.12), 0 8px 16px -4px rgba(31, 26, 29, 0.05);
+    border-color: #d5c7c1;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top center, #fdfcfb 0%, #ede7e4 65%, #e6dfdc 100%);
+    color: #1f1a1d;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* LDPTM loqosu və idarəetmə başlığının tünd bordo fonu */
+.brand-header-bg {
+    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ağ kartların dizaynı */
+.surface-card {
+    background-color: #ffffff;
+    border: 1px solid #e6ddd9;
+    border-radius: 1rem;
+    box-shadow: 0 12px 28px -6px rgba(31, 26, 29, 0.06), 0 4px 10px -3px rgba(31, 26, 29, 0.03);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.surface-card-interactive:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 35px -8px rgba(72, 19, 34, 0.12), 0 8px 16px -4px rgba(31, 26, 29, 0.05);
+    border-color: #d5c7c1;
+}
+
+/* Giriş xanaları (Input, Select, Textarea) */
+.input-field {
+    width: 100%;
+    background-color: #f8f6f5;
+    border: 1px solid #d8cdc7;
+    border-radius: 0.65rem;
+    padding: 0.65rem 0.875rem;
+    font-size: 0.875rem;
+    color: #1f1a1d;
+    transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+    color: #9e9296;
+}
+
+.input-field:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #7f1d1d;
+    box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.12);
+}
+
+/* Əsas tünd bordo düymələr ("Panelə Daxil Ol" və s.) */
+.btn-primary {
+    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 0.65rem;
+    box-shadow: 0 4px 12px rgba(72, 19, 34, 0.22);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #7f1d1d 0%, #581629 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(72, 19, 34, 0.28);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Çap (Print) zamanı gizlənəcək elementlər */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+}

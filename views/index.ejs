@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDPTM — Tədrisin Monitorinq Platforması</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top center, #fdfcfb 0%, #ede7e4 65%, #e6dfdc 100%);
+            color: #1f1a1d;
+            -webkit-font-smoothing: antialiased;
+        }
+        .brand-header-bg {
+            background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .surface-card {
+            background-color: #ffffff;
+            border: 1px solid #e6ddd9;
+            border-radius: 1rem;
+            box-shadow: 0 12px 28px -6px rgba(31, 26, 29, 0.06), 0 4px 10px -3px rgba(31, 26, 29, 0.03);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .surface-card-interactive:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 35px -8px rgba(72, 19, 34, 0.12), 0 8px 16px -4px rgba(31, 26, 29, 0.05);
+            border-color: #d5c7c1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-[#fffdfb]/95 backdrop-blur border-b border-[#dfd4ce] sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="px-3.5 h-10 rounded-lg brand-header-bg flex items-center justify-center text-white font-extrabold text-xs tracking-wider shadow-xs">
+                    <span class="relative z-10">LDPTM</span>
+                </div>
+                <div class="border-l border-[#dfd4ce] pl-3.5">
+                    <h1 class="font-bold text-base sm:text-lg text-[#1f1a1d] tracking-tight">
+                        Lənkəran Dövlət Peşə Təhsil Mərkəzi
+                    </h1>
+                    <p class="text-xs text-[#7f1d1d] font-semibold">
+                        Daxili Monitorinq və Keyfiyyət Qiymətləndirmə Portalı
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col justify-center">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-[#7f1d1d] bg-rose-50/80 border border-rose-200 px-4 py-1 rounded-full mb-3">
+                Tədris Keyfiyyətinin Qiymətləndirilməsi
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1f1a1d] tracking-tight">
+                Tədrisin Monitorinq Platforması
+            </h2>
+            <p class="text-sm sm:text-base text-[#43393d] mt-3 leading-relaxed">
+                Aparılan monitorinq nəticələrinin qeydiyyatı, balların avtomatik hesablanması və müəllim izahatlarının qeydə alınması üçün vahid rəqəmsal mühit.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl w-full mx-auto">
+            <a href="/teachers" class="surface-card surface-card-interactive p-7 flex flex-col justify-between group border-t-4 border-t-[#7f1d1d]">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-xl bg-rose-50 text-[#7f1d1d] border border-rose-200 flex items-center justify-center font-extrabold text-sm">
+                            MB
+                        </div>
+                        <span class="text-xs font-semibold text-[#5c1d2e] bg-[#faf7f5] px-3 py-1 rounded-full border border-[#dfd4ce]">
+                            Nəticələr və İzahat
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-[#1f1a1d] group-hover:text-[#7f1d1d] transition-colors">
+                            ÜFM, İFM, İTU bölməsi
+                        </h3>
+                        <p class="text-sm text-[#43393d] mt-2 leading-relaxed">
+                            Monitorinq nəticələrinə və 12 meyar üzrə ballara baxın, qeyd olunan məqamlarla bağlı izahatınızı əlavə edin və vərəqi çap edin.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-7 pt-4 border-t border-[#ece3de] flex items-center justify-between text-sm font-bold text-[#481322]">
+                    <span>Müəllimlər bölməsinə keç</span>
+                    <span class="text-[#7f1d1d] transition-transform group-hover:translate-x-1">→</span>
+                </div>
+            </a>
+
+            <a href="/admin" class="surface-card surface-card-interactive p-7 flex flex-col justify-between group border-t-4 border-t-[#481322]">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-xl brand-header-bg text-white flex items-center justify-center font-extrabold text-sm shadow-xs">
+                            <span class="relative z-10">İH</span>
+                        </div>
+                        <span class="text-xs font-semibold text-[#43393d] bg-[#faf7f5] px-3 py-1 rounded-full border border-[#dfd4ce]">
+                            Kodla Giriş
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-[#1f1a1d] group-hover:text-[#7f1d1d] transition-colors">
+                            İnzibati Heyət
+                        </h3>
+                        <p class="text-sm text-[#43393d] mt-2 leading-relaxed">
+                            Giriş kodu ilə daxil olun, yeni monitorinq qeydləri yaradın, mövcud qeydləri redaktə edin və müəllim izahatlarını izləyin.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-7 pt-4 border-t border-[#ece3de] flex items-center justify-between text-sm font-bold text-[#481322]">
+                    <span>İnzibati panelə keç</span>
+                    <span class="text-[#7f1d1d] transition-transform group-hover:translate-x-1">→</span>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-[#fffdfb]/95 border-t border-[#dfd4ce] py-4 text-center text-xs text-[#75686d]">
+        Lənkəran Dövlət Peşə Təhsil Mərkəzi &copy; 2026
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDPTM — İnzibati Heyət Paneli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top center, #fdfcfb 0%, #ede7e4 65%, #e6dfdc 100%);
+            color: #1f1a1d;
+            -webkit-font-smoothing: antialiased;
+        }
+        .brand-header-bg {
+            background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .surface-card {
+            background-color: #ffffff;
+            border: 1px solid #e6ddd9;
+            border-radius: 1rem;
+            box-shadow: 0 12px 28px -6px rgba(31, 26, 29, 0.06), 0 4px 10px -3px rgba(31, 26, 29, 0.03);
+        }
+        .input-field {
+            width: 100%;
+            background-color: #f8f6f5;
+            border: 1px solid #d8cdc7;
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.875rem;
+            font-size: 0.875rem;
+            color: #1f1a1d;
+            transition: all 0.2s ease;
+        }
+        .input-field::placeholder {
+            color: #9e9296;
+        }
+        .input-field:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #7f1d1d;
+            box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.12);
+        }
+        select.input-field {
+            cursor: pointer;
+            background-color: #f8f6f5;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 0.65rem;
+            box-shadow: 0 4px 12px rgba(72, 19, 34, 0.22);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #7f1d1d 0%, #581629 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(72, 19, 34, 0.28);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-[#fffdfb]/95 backdrop-blur border-b border-[#dfd4ce] sticky top-0 z-20">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <a href="/index" class="px-3.5 h-10 rounded-lg brand-header-bg flex items-center justify-center text-white font-extrabold text-xs tracking-wider shadow-xs">
+                    <span class="relative z-10">LDPTM</span>
+                </a>
+                <div class="border-l border-[#dfd4ce] pl-3">
+                    <h1 class="font-bold text-base sm:text-lg text-[#1f1a1d] leading-tight">İnzibati Heyət Paneli</h1>
+                    <p class="text-xs text-[#7f1d1d] font-medium">Lənkəran Dövlət Peşə Təhsil Mərkəzi</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-2">
+                <a href="/teachers" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-[#7f1d1d] border border-rose-200 hover:bg-rose-100 transition">
+                    Müəllimlər Bölməsi
+                </a>
+                <a href="/index" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[#dfd4ce] bg-[#fffdfb] text-[#43393d] hover:bg-[#faf7f5] transition">
+                    Ana Səhifə
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-8">
+        <div id="admin-dashboard" class="space-y-7">
+
+            <div class="brand-header-bg text-white p-6 rounded-xl shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="relative z-10">
+                    <span class="text-[11px] uppercase tracking-widest text-rose-200 font-semibold">İnzibati İdarəetmə</span>
+                    <h2 class="text-lg sm:text-xl font-bold mt-0.5">Monitorinq və Qiymətləndirmə Paneli (100 Bal)</h2>
+                </div>
+                <div class="flex items-center gap-2 no-print relative z-10">
+                    <button type="button" onclick="logoutToAdminLogin()" class="px-4 py-2 bg-[#fffdfb] text-[#481322] hover:bg-rose-50 rounded-lg text-xs font-bold transition shadow-xs">
+                        Çıxış et
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistika Kartları -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
+                <div class="surface-card p-5 border-l-4 border-l-[#481322]">
+                    <div class="text-xs font-semibold text-[#75686d]">Ümumi Monitorinq Sayı</div>
+                    <div id="stat-total-records" class="text-2xl font-extrabold text-[#1f1a1d] mt-1">0</div>
+                </div>
+                <div class="surface-card p-5 border-l-4 border-l-[#7f1d1d]">
+                    <div class="text-xs font-semibold text-[#75686d]">Orta Toplam Bal</div>
+                    <div id="stat-avg-score" class="text-2xl font-extrabold text-[#7f1d1d] mt-1">0 / 100</div>
+                </div>
+                <div class="surface-card p-5 border-l-4 border-l-emerald-700">
+                    <div class="text-xs font-semibold text-[#75686d]">İzahatı Yazılmış Qeydlər</div>
+                    <div id="stat-explained-count" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+                </div>
+            </div>
+
+            <!-- Monitorinq Formu -->
+            <div id="admin-form-card" class="surface-card p-6 sm:p-7 space-y-6 no-print">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#dfd4ce]">
+                    <div>
+                        <h3 id="form-mode-title" class="text-base sm:text-lg font-bold text-[#1f1a1d]">Yeni Monitorinq Qeydi</h3>
+                        <p class="text-xs text-[#75686d]">Əsas göstəriciləri, rəy bölmələrini və 12 meyarı daxil edin.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="cancel-edit-btn" onclick="cancelEditMode()"
+                            class="hidden px-3.5 py-2 rounded-lg text-xs font-semibold border border-[#cbbab1] text-[#43393d] hover:bg-[#faf7f5] transition">
+                            Redaktəni ləğv et
+                        </button>
+                        <div class="bg-rose-50 text-[#7f1d1d] border border-rose-200 px-4 py-2 rounded-lg text-xs font-bold">
+                            Topladığı bal: <span id="admin-live-total" class="text-sm">0</span> / 100
+                        </div>
+                    </div>
+                </div>
+
+                <form onsubmit="submitMonitoringForm(event)" class="space-y-6">
+                    <!-- Əsas məlumatlar -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Tarix (gün.ay.il)</label>
+                            <input type="text" id="monitoringDate" required placeholder="09.12.2026" class="input-field">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">İxtisas</label>
+                            <select id="specialtySelect" required class="input-field">
+                                <option value="">İxtisas seçin...</option>
+                            </select>
+                        </div>
+
+                        <div class="relative" id="teacher-combobox-wrapper">
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Müəllimin adı, soyadı</label>
+                            <input type="text" id="teacherName" autocomplete="off" required
+                                placeholder="Seçin və ya yazmağa başlayın..."
+                                onclick="openAllTeachersDropdown()"
+                                onfocus="openAllTeachersDropdown()"
+                                oninput="filterTeacherDropdown()"
+                                class="input-field">
+                            <div id="teacher-dropdown-list"
+                                class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-56 overflow-y-auto rounded-xl border border-[#cbbab1] bg-[#fffdfb] shadow-lg divide-y divide-[#ece3de]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Davamiyyət (%)</label>
+                            <input type="number" id="attendancePercent" min="0" max="100" step="0.1" placeholder="Məs: 92" class="input-field">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Monitorinqi aparan şəxs</label>
+                            <input type="text" id="inspectorName" required placeholder="Məs: Məmmədov Elçin" class="input-field">
+                        </div>
+                    </div>
+
+                    <!-- Dərsin təşkili və sənədlərin hazırlığı -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Dərsin təşkili</label>
+                            <textarea id="lessonOrganization" rows="2"
+                                placeholder="Dərsin planlaşdırılması, vaxtın bölgüsü, fəallıq və metodiki yanaşma..."
+                                class="input-field"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Sənədlərin hazırlığı</label>
+                            <textarea id="documentPreparation" rows="2"
+                                placeholder="Jurnal, dərs planı, sillabus/proqram, tapşırıq və qiymətləndirmə sənədləri..."
+                                class="input-field"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 12 Meyar Cədvəli -->
+                    <div class="overflow-x-auto border border-[#dfd4ce] rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#faf7f5] text-[#1f1a1d] text-xs font-bold border-b border-[#dfd4ce]">
+                                    <th class="py-2.5 px-3 w-12 text-center">N</th>
+                                    <th class="py-2.5 px-4">12 Qiymətləndirmə meyarı (Maksimum 100 bal)</th>
+                                    <th class="py-2.5 px-3 w-24 text-center">Maks. bal</th>
+                                    <th class="py-2.5 px-3 w-28 text-center">Verilən bal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-criteria-tbody" class="divide-y divide-[#ece3de] text-sm bg-[#fffdfb]"></tbody>
+                            <tfoot>
+                                <tr class="bg-[#481322] text-white font-bold text-sm">
+                                    <td colspan="2" class="py-3 px-4 text-right">Müəllimin topladığı bal:</td>
+                                    <td class="py-3 px-3 text-center">100</td>
+                                    <td class="py-3 px-3 text-center text-rose-200">
+                                        <span id="admin-live-total-footer">0</span>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Nöqsanlar, təkliflər və müəllimin izahatı -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Nöqsanlar</label>
+                            <textarea id="deficiencies" rows="2"
+                                placeholder="Aşkarlanan nöqsan və çatışmazlıqlar..."
+                                class="input-field"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Təkliflər</label>
+                            <textarea id="suggestions" rows="2"
+                                placeholder="Təkmilləşdirmə üçün təklif və tövsiyələr..."
+                                class="input-field"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Müəllimin izahatı</label>
+                            <textarea id="teacherNoteInput" rows="2"
+                                placeholder="Müəllimin qeyd və ya izahatı (varsa)..."
+                                class="input-field"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" id="submit-record-btn" class="btn-primary px-6 py-2.5 text-sm">
+                            Monitorinqi Yadda Saxla
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Qeydə Alınmış Monitorinqlər — Cədvəl Görünüşü -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <h3 class="text-lg font-bold text-[#1f1a1d]">Monitorinq Qeydləri Cədvəli</h3>
+                    <div class="w-full sm:w-80 no-print">
+                        <input type="text" id="adminSearchInput" oninput="renderAdminList()"
+                            placeholder="Tarix, ixtisas, müəllim və ya nöqsan üzrə axtar..." class="input-field">
+                    </div>
+                </div>
+
+                <div class="surface-card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse table-auto">
+                            <thead>
+                                <tr class="bg-[#481322] text-white text-xs font-bold">
+                                    <th class="py-3 px-3 whitespace-nowrap">Tarix</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">İxtisas</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Müəllim adı</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">Davamiyyət</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Dərsin təşkili</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Sənədlərin hazırlığı</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Nöqsanlar</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Təkliflər</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Müəllimin izahatı</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">12 Meyar</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap no-print">Əməliyyat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-records-tbody" class="divide-y divide-[#dfd4ce] text-xs bg-[#fffdfb]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#fffdfb]/95 border-t border-[#dfd4ce] py-4 text-center text-xs text-[#75686d]">
+        Lənkəran Dövlət Peşə Təhsil Mərkəzi &copy; 2026
+    </footer>
+
+    <script>
+        const LOCAL_STORAGE_KEY = 'ldptm_monitoring_records_v1';
+
+        const MONITORING_CRITERIA = [
+            { no: 1, title: "Sənədlərin düzgün aparılması, mövzunun meyarlara, plana uyğunluğu", maxScore: 5 },
+            { no: 2, title: "Mövzunu bilmə səviyyəsi, müəllimin ümumi savadlılığı.", maxScore: 10 },
+            { no: 3, title: "Müəllimin pedaqoji və metodiki ustalıq səviyyəsi; empatiyası", maxScore: 5 },
+            { no: 4, title: "Müəllimin nitq qabiliyyəti, xarici görünüşü, davranış tərzi", maxScore: 10 },
+            { no: 5, title: "Tədris olunan mövzunun tələbələrin bilik səviyyəsinə uyğun çatdırılması", maxScore: 10 },
+            { no: 6, title: "Problem situasiyası. Problemin qoyuluşu və həllinin təşkili", maxScore: 5 },
+            { no: 7, title: "Tələbə aktivliyi, tələbələrin dərsdə iştirakı, maraq və intizamı", maxScore: 5 },
+            { no: 8, title: "Materialın tam izahı, qrup işinin təşkili", maxScore: 10 },
+            { no: 9, title: "Əyani və texniki vəsaitlərdən, yeni təlim texnologiyalardan istifadə", maxScore: 10 },
+            { no: 10, title: "Dərsin mərhələli və sistemli quruluşu", maxScore: 10 },
+            { no: 11, title: "Diskussiya və fəal müzakirə mühiti", maxScore: 10 },
+            { no: 12, title: "Tələbə məmnuniyyəti (ən azı 3 (üç) tələbənin 10 bal üzərindən müəllimin dərsinə verdiyi qiymətlərin ortalaması)", maxScore: 10 }
+        ];
+
+        const RAW_SPECIALTIES_LIST = [
+            "Turizm sahəsində iaşə üzrə mütəxəssis",
+            "Mühafizəçi 6 aylıq",
+            "Bitkiçilik mütəxəssisi (Çiyələk bitkisinin becərilməsi) 1 illik",
+            "Avtomobil mühərriklərinin yığıcısı 6 aylıq",
+            "Bitkiçilik mütəxəssisi (Yağlı bitkilərin əkini) 1 illik",
+            "Plastik boru qaynaqçısı 6 aylıq",
+            "Turizm sahəsində iaşə üzrə mütəxəssis 1 illik",
+            "Video çəkiliş üzrə operator 1 illik",
+            "Kiber təhlükəsizlik",
+            "Kargüzarlıq və ofis xidmətləri üzrə mütəxəssis 1 illik",
+            "Xalçaçı 1 illik",
+            "Avtomobil diaqnostikası və təmiri ustası",
+            "Elektrik və hibrid avtomobillərin texniki qulluğu və təmiri üzrə texnik",
+            "Günəş panelləri quraşdırıcısı və təmirçisi",
+            "Avtomobillərin təmiri çilingəri",
+            "Dərzi 2 illik",
+            "Proqramla idarə edilən sənaye avadanlıqlarının texniki istismarı",
+            "Kompüter şəbəkələri və şəbəkə inzibatçılığı",
+            "Arıçı",
+            "İnformasiya texnologiyaları üzrə texniki dəstək mütəxəssisi",
+            "Avtomobillərin təmiri çilingəri-avtomobil sürücüsü",
+            "Qida və içki üzrə nəzarətçi",
+            "Geniş profilli traktorçu-maşinist, təmirçi-çilingər, avtomobil sürücüsü (BC kateqoriyası)",
+            "Kənd təsərrüfatı məhsullarının istehsalı üzrə fermer",
+            "Mühasibat uçotu",
+            "Kompüter sistemlərində proqramlaşdırma",
+            "Dərzi 1 illik",
+            "Kombi-kondisioner ustası 1 illik",
+            "Rabitə quraşdırıcısı-kabelçi 1 illik",
+            "Çilingər-santexnik 1 illik",
+            "Mexaniki yığma işləri üzrə çilingər 1 illik",
+            "Elektrik avadanlıqlarına xidmət və təmir üzrə elektrik montyoru 1 illik",
+            "Elektrik qaz qaynaqçısı 1 illik",
+            "Laborant-mikrobioloq 1 illik",
+            "Aşpaz",
+            "Qənnadçı, şirniyyatçı",
+            "Mehmanxana və restoran işinin təşkili və idarə edilməsi",
+            "Aşpaz 1 illik",
+            "Satış və marketinq",
+            "Baytarlıq və heyvandarlıq işi",
+            "Dayə 1 illik",
+            "Geyim üzrə dizayner 1 illik",
+            "Qənnadçı, şirniyyatçı 1 illik",
+            "Sığorta işçisi 1 illik",
+            "Sənayedə quraşdırma işləri üzrə usta 1 illik",
+            "İnteryer və eksteryerin bədii tərtibatçısı 1 illik",
+            "Avtomobil üzrə elektrik",
+            "Bərbər-vizajist-manikürçü 1 illik",
+            "Əməliyyatçı-mühasib 1 illik",
+            "İnformasiya Kommunikasiya texnologiyaları üzrə texnik",
+            "Binaların tikintisi və istismarı"
+        ];
+
+        const SPECIALTIES_LIST = Array.from(
+            new Set(RAW_SPECIALTIES_LIST.map(s => String(s || '').trim().replace(/\s+/g, ' ')).filter(Boolean))
+        );
+
+        const RAW_TEACHERS_LIST = [
+            "Nurullayev Kamran ÜFM",
+            "Babayeva Sevda ÜFM",
+            "Ağayeva Sevda ÜFM",
+            "Canizadə Milana ÜFM",
+            "Quliyeva Nərmin ÜFM",
+            "Şiriyeva Pərvin ÜFM",
+            "Tağıyeva Səadət ÜFM",
+            "Rəhimov Əjdər ÜFM",
+            "Kişizadə Arzu ÜFM",
+            "Rəşidbəyli Şəbnəm ÜFM",
+            "İsrafilova Xəyalə ÜFM",
+            "Nəsirli Rüqayyə ÜFM",
+            "Əliyeva Arzu ÜFM",
+            "Babakişiyeva Firuzə ÜFM",
+            "Süleymanova Zülfiyyə ÜFM",
+            "Baxşızadə Məryəm ÜFM",
+            "Məmmədli Məmməd ÜFM",
+            "Axundzadə Günel ÜFM",
+            "Lətifova Nailə ÜFM",
+            "İskəndərzadə İlahə ÜFM",
+            "Həbibli Elnurə ÜFM",
+            "Abbasov Pərvin ÜFM",
+            "Əlizadə Jalə İFM",
+            "Əliyeva Təranə İFM",
+            "Hüseynova Şəhla İFM",
+            "Əliyev Ruslan İFM",
+            "Əlizadə Milana İFM",
+            "Sayadova Xəyalə İFM",
+            "Tağızadə Mehriban İFM",
+            "Kazımova Arzu İFM",
+            "Həsənova Günay İFM",
+            "Əliyev Pərviz İFM",
+            "Məmiyeva Sevinc İFM",
+            "Məmmədzadə Əmrah İFM",
+            "Hüseynzadə Nəsibə İFM",
+            "Tağızadə Lalə İFM",
+            "Vəliyev Məsud İFM",
+            "Cavadzadə Sadiqə İFM",
+            "Məmmədova Şəfəq İFM",
+            "Cabbarov İqrar İFM",
+            "Axundov Bəxtiyar İFM",
+            "Səfərova Sədəf İFM",
+            "Babazadə Ruqayyə İFM",
+            "Səmədzadə Ruxsarə İFM",
+            "Beytullayev Sarvan İFM",
+            "Hüseynli Aysu İFM",
+            "Hüseynzadə Fatimə İFM",
+            "Salayzadə Arzu İFM",
+            "Mehtizadə Mirkamran İFM",
+            "Cabbarlı Türkan İFM",
+            "Məmmədli Gülnar İFM",
+            "Əhədova Rahilə İFM",
+            "Fərzəliyeva Ülkər İFM",
+            "Qasımov Fikrət İFM",
+            "Zeynalov Rəşad İFM",
+            "Səfərov Bəxtiyar İFM",
+            "Məmmədov Adəm İFM",
+            "Mehdizadə Ramazan İFM",
+            "Vəliyev Nazim İFM",
+            "Əhmədli Rəvanə İFM",
+            "Babazadə Nuray İFM",
+            "Babayeva Yeganə İFM",
+            "Abdullazadə Kamran İFM",
+            "Əliyev Xaqani İFM",
+            "Əliyeva Gültac İTU",
+            "Əsədzadə Fərid İTU",
+            "Məmmədov Elşən İTU",
+            "Məhərrəmova Pünhanə İTU",
+            "İbrahimov Kəlbi İTU",
+            "Zeynalov Mətləb İTU",
+            "Həsənov Elçin İTU",
+            "Zeynallı Ağakərim İTU",
+            "Məmmədov Ruslan İTU",
+            "Həsənzadə Elvin İTU",
+            "Suidimzadə Nahid İTU",
+            "Əliyev Ramil İTU",
+            "Rzayeva Günəş İTU",
+            "Rəhmanov Ramid İTU",
+            "Hüseynova Diləfruz İTU",
+            "Hüseynov Nurlan İTU",
+            "Babayev Yaşar İTU",
+            "Kərimli Aytac İTU",
+            "Nəcəfova Lalə İTU",
+            "Babayeva Lalə İTU",
+            "Cabbarlı Aysu İTU",
+            "Axundzadə Aygün İTU",
+            "Əskərov Zəfər İTU",
+            "Abdullayev Ramal İTU",
+            "Usmonova Nodira İTU",
+            "Məmmədov Rəfail İTU",
+            "Davudov Etimad İTU",
+            "Qafarov Oruc İTU",
+            "Rəhimov Namiq İTU",
+            "Cabbarova Şəbnəm İTU",
+            "Cabbarlı Cəlal İTU",
+            "Şənmədov Ağakərim İTU",
+            "Zeynallı Zəfər İTU",
+            "Məmmədova Fəridə İTU",
+            "Həbibli Mirxanım İTU",
+            "Tağıyev Xalıqveri İTU"
+        ];
+
+        const TEACHERS_LIST = Array.from(
+            new Set(RAW_TEACHERS_LIST.map(t => String(t || '').trim().replace(/\s+/g, ' ')).filter(Boolean))
+        );
+
+        let editingRecordId = null;
+        const expandedAdminCriteriaRows = new Set();
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getRecords() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                console.error("LocalStorage oxuma xətası:", err);
+                return [];
+            }
+        }
+
+        function saveRecords(records) {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(records));
+            } catch (err) {
+                console.error("LocalStorage yazma xətası:", err);
+                alert("Məlumat yadda saxlanarkən xəta baş verdi.");
+            }
+        }
+
+        function addRecordToLocal(record) {
+            const records = getRecords();
+            records.unshift(record);
+            saveRecords(records);
+        }
+
+        function updateRecordInLocal(id, updatedFields) {
+            const records = getRecords();
+            const next = records.map(r => String(r.id) === String(id) ? { ...r, ...updatedFields } : r);
+            saveRecords(next);
+        }
+
+        function deleteRecordFromLocal(id) {
+            const records = getRecords();
+            const next = records.filter(r => String(r.id) !== String(id));
+            saveRecords(next);
+        }
+
+        function formatDateDDMMYYYY(dateStr) {
+            if (!dateStr) return "";
+            const str = String(dateStr).trim();
+
+            const isoMatch = str.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+            if (isoMatch) {
+                return `${isoMatch[3].padStart(2, "0")}.${isoMatch[2].padStart(2, "0")}.${isoMatch[1]}`;
+            }
+
+            const dmyMatch = str.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+            if (dmyMatch) {
+                return `${dmyMatch[1].padStart(2, "0")}.${dmyMatch[2].padStart(2, "0")}.${dmyMatch[3]}`;
+            }
+
+            return str;
+        }
+
+        function calculateTotalScore(scoresObj) {
+            if (!scoresObj || typeof scoresObj !== 'object') return 0;
+            const rawSum = MONITORING_CRITERIA.reduce((sum, item) => {
+                const val = Number(String(scoresObj[item.no] ?? 0).replace(',', '.'));
+                if (Number.isNaN(val)) return sum;
+                const clamped = Math.max(0, Math.min(item.maxScore, val));
+                return sum + clamped;
+            }, 0);
+            return Math.round(rawSum * 100) / 100;
+        }
+
+        function getScoreLevelBadge(score) {
+            if (score >= 80) {
+                return {
+                    label: "Yüksək nəticə",
+                    classes: "bg-emerald-100 text-emerald-800 border-emerald-200"
+                };
+            }
+            if (score >= 60) {
+                return {
+                    label: "Kafi nəticə",
+                    classes: "bg-amber-100 text-amber-800 border-amber-200"
+                };
+            }
+            return {
+                label: "Təkmilləşdirilməli",
+                classes: "bg-rose-100 text-rose-800 border-rose-200"
+            };
+        }
+
+        function populateSpecialtySelect(selectId, defaultOptionText = "İxtisas seçin...") {
+            const selectEl = document.getElementById(selectId);
+            if (!selectEl) return;
+
+            const currentValue = selectEl.value;
+            selectEl.innerHTML = `<option value="">${escapeHtml(defaultOptionText)}</option>`;
+
+            SPECIALTIES_LIST.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item;
+                option.textContent = item;
+                selectEl.appendChild(option);
+            });
+
+            if (currentValue) {
+                const exists = Array.from(selectEl.options).some(opt => opt.value === currentValue);
+                if (!exists) {
+                    const customOption = document.createElement('option');
+                    customOption.value = currentValue;
+                    customOption.textContent = currentValue;
+                    selectEl.appendChild(customOption);
+                }
+                selectEl.value = currentValue;
+            }
+        }
+
+        function getMergedTeachersList(extraRecords = []) {
+            const fromRecords = (Array.isArray(extraRecords) ? extraRecords : [])
+                .map(r => (r && r.teacher ? String(r.teacher).trim().replace(/\s+/g, ' ') : ""))
+                .filter(Boolean);
+
+            return Array.from(new Set([...TEACHERS_LIST, ...fromRecords]))
+                .sort((a, b) => a.localeCompare(b, 'az'));
+        }
+
+        function logoutToAdminLogin() {
+            sessionStorage.removeItem('ldptm_admin_auth');
+            window.location.href = '/admin-login';
+        }
+
+        function getAdminTeacherNames() {
+            return getMergedTeachersList(getRecords());
+        }
+
+        function renderTeacherDropdownItems(filterText = '') {
+            const listEl = document.getElementById('teacher-dropdown-list');
+            if (!listEl) return;
+
+            const query = filterText.toLowerCase().trim();
+            const matches = getAdminTeacherNames().filter(name =>
+                !query || name.toLowerCase().includes(query)
+            );
+
+            if (matches.length === 0) {
+                listEl.innerHTML = `
+                    <div class="px-3 py-2.5 text-xs text-[#75686d] italic">
+                        Uyğun müəllim tapılmadı — yeni ad kimi qeyd ediləcək.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = matches.map(name => `
+                <button type="button"
+                    data-teacher-name="${escapeHtml(name)}"
+                    class="teacher-option-btn w-full text-left px-3.5 py-2 text-xs font-medium text-[#1f1a1d] hover:bg-rose-50 hover:text-[#7f1d1d] transition">
+                    ${escapeHtml(name)}
+                </button>
+            `).join('');
+
+            listEl.querySelectorAll('.teacher-option-btn').forEach(btn => {
+                btn.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    const inputEl = document.getElementById('teacherName');
+                    if (inputEl) inputEl.value = btn.getAttribute('data-teacher-name') || '';
+                    listEl.classList.add('hidden');
+                });
+            });
+        }
+
+        function openAllTeachersDropdown() {
+            const listEl = document.getElementById('teacher-dropdown-list');
+            if (!listEl) return;
+            renderTeacherDropdownItems('');
+            listEl.classList.remove('hidden');
+        }
+
+        function filterTeacherDropdown() {
+            const inputEl = document.getElementById('teacherName');
+            const listEl = document.getElementById('teacher-dropdown-list');
+            if (!inputEl || !listEl) return;
+            renderTeacherDropdownItems(inputEl.value);
+            listEl.classList.remove('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('teacher-combobox-wrapper');
+            const listEl = document.getElementById('teacher-dropdown-list');
+            if (wrapper && listEl && !wrapper.contains(e.target)) {
+                listEl.classList.add('hidden');
+            }
+        });
+
+        function toggleAdminCriteriaRow(id) {
+            const key = String(id);
+            if (expandedAdminCriteriaRows.has(key)) {
+                expandedAdminCriteriaRows.delete(key);
+            } else {
+                expandedAdminCriteriaRows.add(key);
+            }
+            renderAdminList();
+        }
+
+        function updateAdminStats() {
+            const records = getRecords();
+            const totalEl = document.getElementById('stat-total-records');
+            const avgEl = document.getElementById('stat-avg-score');
+            const expEl = document.getElementById('stat-explained-count');
+
+            if (!totalEl || !avgEl || !expEl) return;
+
+            const count = records.length;
+            totalEl.textContent = count;
+
+            if (count === 0) {
+                avgEl.textContent = "0 / 100";
+                expEl.textContent = "0";
+                return;
+            }
+
+            const sum = records.reduce((acc, r) => acc + calculateTotalScore(r.scores), 0);
+            const avg = Math.round((sum / count) * 10) / 10;
+            const explainedCount = records.filter(r => r.teacherNote && r.teacherNote.trim().length > 0).length;
+
+            avgEl.textContent = `${avg} / 100`;
+            expEl.textContent = `${explainedCount} / ${count}`;
+        }
+
+        function renderCriteriaFormRows(existingScores = {}) {
+            const tbody = document.getElementById('admin-criteria-tbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = MONITORING_CRITERIA.map(item => {
+                const rawVal = existingScores[item.no] !== undefined ? existingScores[item.no] : 0;
+                const parsedVal = parseFloat(String(rawVal).replace(',', '.'));
+                const currentVal = Number.isNaN(parsedVal) ? 0 : Math.max(0, Math.min(item.maxScore, parsedVal));
+
+                return `
+                    <tr class="hover:bg-[#faf7f5] transition">
+                        <td class="py-2 px-2.5 text-center text-xs font-semibold text-[#75686d]">${escapeHtml(item.no)}.</td>
+                        <td class="py-2 px-3 text-xs sm:text-[13px] text-[#1f1a1d]">${escapeHtml(item.title)}</td>
+                        <td class="py-2 px-2.5 text-center text-xs font-bold text-[#7f1d1d]">${escapeHtml(item.maxScore)}</td>
+                        <td class="py-2 px-2.5 text-center">
+                            <input type="number"
+                                id="score-${escapeHtml(item.no)}"
+                                min="0"
+                                max="${escapeHtml(item.maxScore)}"
+                                step="0.5"
+                                value="${escapeHtml(currentVal)}"
+                                oninput="updateAdminLiveTotal()"
+                                onchange="updateAdminLiveTotal()"
+                                class="w-16 px-1.5 py-1 rounded-lg border border-[#cbbab1] bg-[#faf7f5] text-center text-xs font-bold text-[#1f1a1d] focus:outline-none focus:ring-2 focus:ring-[#7f1d1d]">
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            updateAdminLiveTotal();
+        }
+
+        function collectScoresFromForm() {
+            const scores = {};
+
+            MONITORING_CRITERIA.forEach(item => {
+                const input = document.getElementById(`score-${item.no}`);
+                const rawStr = String(input ? input.value : 0).replace(',', '.').trim();
+                let val = parseFloat(rawStr);
+                if (Number.isNaN(val) || val < 0) val = 0;
+                if (val > item.maxScore) val = item.maxScore;
+                val = Math.round(val * 100) / 100;
+                if (input && rawStr !== '') input.value = val;
+                scores[item.no] = val;
+            });
+            return scores;
+        }
+
+        function updateAdminLiveTotal() {
+            const scores = collectScoresFromForm();
+            const total = calculateTotalScore(scores);
+
+            const topEl = document.getElementById('admin-live-total');
+            const botEl = document.getElementById('admin-live-total-footer');
+
+            if (topEl) topEl.textContent = total;
+            if (botEl) botEl.textContent = total;
+        }
+
+        function setSpecialtyValue(value) {
+            populateSpecialtySelect('specialtySelect', 'İxtisas seçin...');
+            const select = document.getElementById('specialtySelect');
+            if (!select) return;
+            const exists = Array.from(select.options).some(opt => opt.value === value);
+            if (value && !exists) {
+                const customOpt = document.createElement('option');
+                customOpt.value = value;
+                customOpt.textContent = value;
+                select.appendChild(customOpt);
+            }
+            select.value = value || '';
+        }
+
+        function startEditRecord(id) {
+            const record = getRecords().find(r => String(r.id) === String(id));
+            if (!record) return;
+
+            editingRecordId = record.id;
+            document.getElementById('monitoringDate').value = formatDateDDMMYYYY(record.date || '');
+            setSpecialtyValue(record.specialty || record.subjectOrGroup || '');
+            document.getElementById('teacherName').value = record.teacher || '';
+            document.getElementById('attendancePercent').value = record.attendance ?? '';
+            document.getElementById('inspectorName').value = record.inspector || '';
+            document.getElementById('lessonOrganization').value = record.lessonOrganization || '';
+            document.getElementById('documentPreparation').value = record.documentPreparation || '';
+            document.getElementById('deficiencies').value = record.deficiencies || record.observations || '';
+            document.getElementById('suggestions').value = record.suggestions || '';
+            document.getElementById('teacherNoteInput').value = record.teacherNote || '';
+
+            renderCriteriaFormRows(record.scores || {});
+
+            document.getElementById('form-mode-title').textContent = `Monitorinq Qeydini Redaktə Et (${record.teacher})`;
+            document.getElementById('submit-record-btn').textContent = "Dəyişiklikləri Yadda Saxla";
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            document.getElementById('admin-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function cancelEditMode() {
+            editingRecordId = null;
+            const form = document.querySelector('#admin-form-card form');
+            if (form) form.reset();
+            populateSpecialtySelect('specialtySelect', 'İxtisas seçin...');
+            renderCriteriaFormRows({});
+            document.getElementById('form-mode-title').textContent = "Yeni Monitorinq Qeydi";
+            document.getElementById('submit-record-btn').textContent = "Monitorinqi Yadda Saxla";
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        }
+
+        function submitMonitoringForm(e) {
+            e.preventDefault();
+
+            const scores = collectScoresFromForm();
+            const totalScore = calculateTotalScore(scores);
+            const rawDate = document.getElementById('monitoringDate').value.trim();
+            const specialtyVal = document.getElementById('specialtySelect').value.trim();
+
+            const attendanceRawStr = String(document.getElementById('attendancePercent').value ?? '').replace(',', '.').trim();
+            let attendanceVal = "—";
+            if (attendanceRawStr !== "") {
+                const parsedAtt = parseFloat(attendanceRawStr);
+                if (!Number.isNaN(parsedAtt)) {
+                    attendanceVal = Math.max(0, Math.min(100, Math.round(parsedAtt * 10) / 10));
+                }
+            }
+
+            const deficienciesVal = document.getElementById('deficiencies').value.trim();
+            const suggestionsVal = document.getElementById('suggestions').value.trim();
+            const lessonOrgVal = document.getElementById('lessonOrganization').value.trim();
+            const docPrepVal = document.getElementById('documentPreparation').value.trim();
+            const teacherNoteVal = document.getElementById('teacherNoteInput').value.trim();
+
+            const payload = {
+                date: formatDateDDMMYYYY(rawDate),
+                specialty: specialtyVal,
+                subjectOrGroup: specialtyVal,
+                teacher: document.getElementById('teacherName').value.trim(),
+                attendance: attendanceVal,
+                inspector: document.getElementById('inspectorName').value.trim(),
+                lessonOrganization: lessonOrgVal,
+                documentPreparation: docPrepVal,
+                deficiencies: deficienciesVal,
+                suggestions: suggestionsVal,
+                observations: deficienciesVal,
+                teacherNote: teacherNoteVal,
+                scores,
+                totalScore
+            };
+
+            if (editingRecordId !== null) {
+                updateRecordInLocal(editingRecordId, payload);
+                cancelEditMode();
+            } else {
+                addRecordToLocal({
+                    id: Date.now(),
+                    ...payload
+                });
+                e.target.reset();
+                populateSpecialtySelect('specialtySelect', 'İxtisas seçin...');
+                renderCriteriaFormRows({});
+            }
+
+            document.getElementById('teacher-dropdown-list')?.classList.add('hidden');
+            renderTeacherDropdownItems('');
+            updateAdminStats();
+            renderAdminList();
+        }
+
+        function deleteRecord(id) {
+            if (!confirm("Bu monitorinq qeydini silmək istədiyinizə əminsiniz?")) return;
+            if (String(editingRecordId) === String(id)) {
+                cancelEditMode();
+            }
+            expandedAdminCriteriaRows.delete(String(id));
+            deleteRecordFromLocal(id);
+            renderTeacherDropdownItems('');
+            updateAdminStats();
+            renderAdminList();
+        }
+
+        function renderAdminList() {
+            const tbody = document.getElementById('admin-records-tbody');
+            if (!tbody) return;
+
+            const query = (document.getElementById('adminSearchInput')?.value || '').toLowerCase().trim();
+            const allRecords = getRecords();
+            const records = allRecords.filter(r => {
+                if (!query) return true;
+                const formattedDate = formatDateDDMMYYYY(r.date).toLowerCase();
+                const specialty = (r.specialty || r.subjectOrGroup || '').toLowerCase();
+                const deficiencies = (r.deficiencies || r.observations || '').toLowerCase();
+                const suggestions = (r.suggestions || '').toLowerCase();
+                return (
+                    (r.teacher || '').toLowerCase().includes(query) ||
+                    specialty.includes(query) ||
+                    (r.inspector || '').toLowerCase().includes(query) ||
+                    formattedDate.includes(query) ||
+                    deficiencies.includes(query) ||
+                    suggestions.includes(query) ||
+                    (r.teacherNote || '').toLowerCase().includes(query)
+                );
+            });
+
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="11" class="py-8 px-4 text-center text-sm text-[#75686d]">
+                            Uyğun monitorinq qeydi tapılmadı.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = records.map(r => {
+                const total = calculateTotalScore(r.scores);
+                const badge = getScoreLevelBadge(total);
+                const displayDate = formatDateDDMMYYYY(r.date) || "—";
+                const specialtyText = r.specialty || r.subjectOrGroup || "—";
+                const attendanceText = (r.attendance !== undefined && r.attendance !== "" && r.attendance !== "—")
+                    ? `${r.attendance}%`
+                    : "—";
+                const lessonOrgText = r.lessonOrganization && r.lessonOrganization.trim() ? r.lessonOrganization : "—";
+                const docPrepText = r.documentPreparation && r.documentPreparation.trim() ? r.documentPreparation : "—";
+                const deficienciesText = (r.deficiencies || r.observations || "").trim() || "—";
+                const suggestionsText = r.suggestions && r.suggestions.trim() ? r.suggestions : "—";
+                const teacherNoteText = r.teacherNote ? r.teacherNote.trim() : "";
+                const isExpanded = expandedAdminCriteriaRows.has(String(r.id));
+                const safeId = escapeHtml(r.id);
+
+                const criteriaDetailList = MONITORING_CRITERIA.map(c => {
+                    const rawScore = (r.scores && r.scores[c.no] !== undefined) ? r.scores[c.no] : 0;
+                    const parsedScore = parseFloat(String(rawScore).replace(',', '.'));
+                    const val = Number.isNaN(parsedScore) ? 0 : Math.max(0, Math.min(c.maxScore, parsedScore));
+
+                    return `
+                        <div class="flex items-center justify-between gap-3 py-2 px-3 rounded-lg bg-[#faf7f5] border border-[#ece3de]">
+                            <span class="text-[#1f1a1d] leading-snug">
+                                <strong class="text-[#7f1d1d]">${escapeHtml(c.no)}.</strong> ${escapeHtml(c.title)}
+                            </span>
+                            <span class="font-extrabold text-[#481322] shrink-0 whitespace-nowrap">
+                                ${escapeHtml(val)} / ${escapeHtml(c.maxScore)}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <tr class="hover:bg-[#faf7f5] align-top transition text-xs">
+                        <td class="py-3 px-3 font-semibold text-[#1f1a1d] whitespace-nowrap">${escapeHtml(displayDate)}</td>
+                        <td class="py-3 px-3 font-medium text-[#481322] min-w-[130px] leading-snug">${escapeHtml(specialtyText)}</td>
+                        <td class="py-3 px-3 font-bold text-[#1f1a1d] min-w-[140px] leading-snug">
+                            <div>${escapeHtml(r.teacher)}</div>
+                            <div class="text-[11px] font-normal text-[#75686d] mt-0.5">Yoxlayan: ${escapeHtml(r.inspector)}</div>
+                        </td>
+                        <td class="py-3 px-3 text-center font-bold text-[#5c1d2e] whitespace-nowrap">${escapeHtml(attendanceText)}</td>
+                        <td class="py-3 px-3 text-[#43393d] min-w-[155px] leading-relaxed">${escapeHtml(lessonOrgText)}</td>
+                        <td class="py-3 px-3 text-[#43393d] min-w-[155px] leading-relaxed">${escapeHtml(docPrepText)}</td>
+                        <td class="py-3 px-3 text-[#43393d] min-w-[165px] leading-relaxed">${escapeHtml(deficienciesText)}</td>
+                        <td class="py-3 px-3 text-[#43393d] min-w-[150px] leading-relaxed">${escapeHtml(suggestionsText)}</td>
+                        <td class="py-3 px-3 min-w-[180px] leading-relaxed">
+                            ${teacherNoteText
+                                ? `<span class="inline-block bg-emerald-50 text-emerald-900 border border-emerald-200 px-2.5 py-1.5 rounded-md text-[11px]">${escapeHtml(teacherNoteText)}</span>`
+                                : `<span class="text-[#75686d] italic text-[11px]">İzahat yoxdur</span>`
+                            }
+                        </td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap">
+                            <div class="font-extrabold text-[#481322] text-xs sm:text-[13px]">${escapeHtml(total)} / 100</div>
+                            <div class="mt-1">
+                                <span class="inline-block text-[10px] leading-tight px-1.5 py-0.5 rounded border font-semibold ${escapeHtml(badge.classes)}">${escapeHtml(badge.label)}</span>
+                            </div>
+                            <button type="button" onclick="toggleAdminCriteriaRow('${safeId}')"
+                                class="mt-1.5 px-2.5 py-1 rounded bg-rose-50 text-[#7f1d1d] hover:bg-rose-100 border border-rose-200 text-[11px] font-semibold transition no-print">
+                                ${isExpanded ? "Gizlə" : "12 meyar"}
+                            </button>
+                        </td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap no-print">
+                            <div class="flex flex-col gap-1">
+                                <button type="button" onclick="startEditRecord('${safeId}')"
+                                    class="px-2.5 py-1 rounded bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold transition">
+                                    Redaktə
+                                </button>
+                                <button type="button" onclick="deleteRecord('${safeId}')"
+                                    class="px-2.5 py-1 rounded bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 text-[11px] font-semibold transition">
+                                    Sil
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    ${isExpanded ? `
+                        <tr class="bg-[#fffdfb]">
+                            <td colspan="11" class="p-4 border-t border-b border-[#cbbab1]">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="text-xs font-extrabold text-[#481322]">
+                                        ${escapeHtml(r.teacher)} — 12 Meyar üzrə Bal Bölgüsü (Yekun: ${escapeHtml(total)} / 100)
+                                    </span>
+                                    <button type="button" onclick="toggleAdminCriteriaRow('${safeId}')"
+                                        class="text-xs font-semibold text-[#7f1d1d] hover:underline">
+                                        Bağla
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                                    ${criteriaDetailList}
+                                </div>
+                            </td>
+                        </tr>
+                    ` : ""}
+                `;
+            }).join('');
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === LOCAL_STORAGE_KEY) {
+                renderTeacherDropdownItems(document.getElementById('teacherName')?.value || '');
+                updateAdminStats();
+                renderAdminList();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateSpecialtySelect('specialtySelect', 'İxtisas seçin...');
+            renderTeacherDropdownItems('');
+            renderCriteriaFormRows();
+            updateAdminStats();
+            renderAdminList();
+        });
+
+        const API_BASE = '/api/records';
+let cachedRecords = [];
+
+function getRecords() {
+    if (cachedRecords.length > 0) return cachedRecords;
+    try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+function setLocalCache(records) {
+    cachedRecords = Array.isArray(records) ? records : [];
+    try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cachedRecords));
+    } catch {}
+}
+
+async function fetchRecordsFromSupabase() {
+    try {
+        const res = await fetch(API_BASE, { cache: 'no-store' });
+        if (!res.ok) throw new Error('API cavabı uğursuz oldu');
+        const rows = await res.json();
+        setLocalCache(rows);
+    } catch (err) {
+        console.warn('Supabase-dən oxuma alınmadı, localStorage istifadə olunur:', err);
+        cachedRecords = getRecords();
+    }
+    if (typeof updateAdminStats === 'function') updateAdminStats();
+    if (typeof renderAdminList === 'function') renderAdminList();
+    if (typeof renderTeacherList === 'function') renderTeacherList();
+    if (typeof populateSpecialtySelect === 'function') {
+        const selId = document.getElementById('specialtySelect') ? 'specialtySelect' : 'specialtyFilterSelect';
+        if (selId) populateSpecialtySelect(selId, selId === 'specialtySelect' ? 'İxtisas seçin...' : 'Bütün ixtisaslar');
+    }
+}
+
+async function createRecordOnServer(record) {
+    const res = await fetch(API_BASE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
+    });
+    if (!res.ok) throw new Error('Qeyd əlavə edilə bilmədi');
+    await fetchRecordsFromSupabase();
+}
+
+async function updateRecordOnServer(id, payload) {
+    const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('Qeyd yenilənə bilmədi');
+    await fetchRecordsFromSupabase();
+}
+
+async function patchTeacherNoteOnServer(id, teacherNote) {
+    const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}/note`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teacherNote })
+    });
+    if (!res.ok) throw new Error('İzahat yenilənə bilmədi');
+    await fetchRecordsFromSupabase();
+}
+
+async function deleteRecordOnServer(id) {
+    const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
+        method: 'DELETE'
+    });
+    if (!res.ok) throw new Error('Qeyd silinə bilmədi');
+    await fetchRecordsFromSupabase();
+}
+
+    </script>
+</body>
+</html>
