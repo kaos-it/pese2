@@ -1,332 +1,189 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LDPTM — Müəllimlər Bölməsi</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Müəllim Monitorinq Qeydləri</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: radial-gradient(circle at top center, #fdfcfb 0%, #ede7e4 65%, #e6dfdc 100%);
+            background-color: #f6f1ee;
             color: #1f1a1d;
-            -webkit-font-smoothing: antialiased;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
-        .brand-header-bg {
-            background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
-            position: relative;
-            overflow: hidden;
-        }
+
         .surface-card {
-            background-color: #ffffff;
-            border: 1px solid #e6ddd9;
-            border-radius: 1rem;
-            box-shadow: 0 12px 28px -6px rgba(31, 26, 29, 0.06), 0 4px 10px -3px rgba(31, 26, 29, 0.03);
+            background-color: #fffdfb;
+            border: 1px solid #dfd4ce;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(72, 19, 34, 0.04);
         }
+
         .input-field {
             width: 100%;
-            background-color: #f8f6f5;
-            border: 1px solid #d8cdc7;
-            border-radius: 0.65rem;
-            padding: 0.65rem 0.875rem;
-            font-size: 0.875rem;
-            color: #1f1a1d;
-            transition: all 0.2s ease;
-        }
-        .input-field::placeholder {
-            color: #9e9296;
-        }
-        .input-field:focus {
-            outline: none;
             background-color: #ffffff;
+            border: 1px solid #cbbab1;
+            border-radius: 8px;
+            color: #1f1a1d;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-field:focus {
             border-color: #7f1d1d;
             box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.12);
         }
+
         .btn-primary {
-            background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+            background-color: #7f1d1d;
             color: #ffffff;
-            font-weight: 700;
-            border-radius: 0.5rem;
-            box-shadow: 0 3px 10px rgba(72, 19, 34, 0.2);
-            transition: all 0.2s ease;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.15s ease;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
         }
+
         .btn-primary:hover {
-            background: linear-gradient(135deg, #7f1d1d 0%, #581629 100%);
-            transform: translateY(-1px);
+            background-color: #5c1d2e;
         }
+
         @media print {
-            .no-print { display: none !important; }
-            body { background: #ffffff !important; }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
             body.printing-single-card .record-card:not(.print-target) {
                 display: none !important;
             }
+
             body.printing-single-card .record-card.print-target {
+                border: 1px solid #d1d5db !important;
                 box-shadow: none !important;
-                border: 1px solid #d8cdc7 !important;
+                margin: 0 !important;
+            }
+
+            .overflow-x-auto {
+                overflow: visible !important;
             }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-    <header class="bg-[#fffdfb]/95 backdrop-blur border-b border-[#dfd4ce] sticky top-0 z-20">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
-            <div class="flex items-center gap-3">
-                <a href="/index" class="px-3.5 h-10 rounded-lg brand-header-bg flex items-center justify-center text-white font-extrabold text-xs tracking-wider shadow-xs">
-                    <span class="relative z-10">LDPTM</span>
-                </a>
-                <div class="border-l border-[#dfd4ce] pl-3">
-                    <h1 class="font-bold text-base sm:text-lg text-[#1f1a1d] leading-tight">Müəllimlər Bölməsi</h1>
-                    <p class="text-xs text-[#7f1d1d] font-medium">Monitorinq Nəticələri və İzahat Qeydləri</p>
-                </div>
-            </div>
-
-            <nav class="flex items-center gap-2">
-                <a href="/admin" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-[#7f1d1d] border border-rose-200 hover:bg-rose-100 transition">
-                    İnzibati Heyət
-                </a>
-                <a href="/index" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[#dfd4ce] bg-[#fffdfb] text-[#43393d] hover:bg-[#faf7f5] transition">
-                    Ana Səhifə
-                </a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="flex-grow max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-8 space-y-6">
-        <div class="surface-card p-5 sm:p-6 space-y-4 border-t-4 border-t-[#7f1d1d] no-print">
+<body class="min-h-screen py-6 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+        <!-- Başlıq -->
+        <header class="surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
             <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-[#1f1a1d]">Monitorinq və Qiymətləndirmə Nəticələri</h2>
-                <p class="text-xs sm:text-sm text-[#43393d] mt-1">
-                    Cədvəldə tarix, ixtisas, davamiyyət, dərsin təşkili, sənədlərin hazırlığı, nöqsanlar, təkliflər, 12 meyar üzrə ballar və izahatlar əks olunur. İstənilən sətirdə öz izahatınızı yaza və ya yeniləyə bilərsiniz.
+                <h1 class="text-xl sm:text-2xl font-extrabold text-[#481322]">Müəllim Monitorinq Qeydləri</h1>
+                <p class="text-xs sm:text-sm text-[#75686d] mt-1">
+                    Məlumatlar mərkəzi baza (Supabase / API) ilə sinxron işləyir və bütün cihazlarda görünür.
                 </p>
             </div>
+            <button type="button" id="refreshRecordsBtn"
+                class="px-4 py-2 rounded-lg text-xs font-semibold border border-[#cbbab1] bg-white text-[#43393d] hover:bg-[#faf7f5] transition self-start sm:self-auto">
+                Yenilə
+            </button>
+        </header>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#ece3de]">
-                <div class="relative" id="teacher-filter-combobox-wrapper">
-                    <input type="text" id="teacherSearchInput" autocomplete="off"
-                        placeholder="Müəllim seçin və ya yazın..."
-                        onclick="openAllTeacherFilterDropdown()"
+        <!-- Filtrlər -->
+        <section class="surface-card p-4 sm:p-5 no-print">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Müəllim Combobox -->
+                <div id="teacher-filter-combobox-wrapper" class="relative">
+                    <label for="teacherSearchInput" class="block text-xs font-bold text-[#481322] mb-1.5">
+                        Müəllim üzrə axtarış
+                    </label>
+                    <input
+                        type="text"
+                        id="teacherSearchInput"
+                        autocomplete="off"
+                        placeholder="Müəllim adı seçin və ya yazın..."
                         onfocus="openAllTeacherFilterDropdown()"
                         oninput="filterTeacherFilterDropdown()"
-                        class="input-field py-2 text-xs">
-                    <div id="teacher-filter-dropdown-list"
-                        class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-56 overflow-y-auto rounded-xl border border-[#cbbab1] bg-[#fffdfb] shadow-lg divide-y divide-[#ece3de]">
-                    </div>
+                        class="input-field py-2 px-3 text-xs"
+                    />
+                    <div
+                        id="teacher-filter-dropdown-list"
+                        class="hidden absolute z-30 mt-1 w-full max-h-60 overflow-y-auto rounded-lg border border-[#cbbab1] bg-white shadow-lg divide-y divide-[#f1eae6]"
+                    ></div>
                 </div>
 
-                <select id="specialtyFilterSelect" onchange="renderTeacherList()" class="input-field py-2 text-xs">
-                    <option value="">Bütün ixtisaslar</option>
-                </select>
+                <!-- İxtisas Seçimi -->
+                <div>
+                    <label for="specialtyFilterSelect" class="block text-xs font-bold text-[#481322] mb-1.5">
+                        İxtisas
+                    </label>
+                    <select id="specialtyFilterSelect" onchange="renderTeacherList()" class="input-field py-2 px-3 text-xs">
+                        <option value="">Bütün ixtisaslar</option>
+                    </select>
+                </div>
 
-                <input type="text" id="dateFilterInput" oninput="renderTeacherList()"
-                    placeholder="Tarix (gün.ay.il, məs: 09.12.2026)..." class="input-field py-2 text-xs">
+                <!-- Tarix Filtri -->
+                <div>
+                    <label for="dateFilterInput" class="block text-xs font-bold text-[#481322] mb-1.5">
+                        Tarix
+                    </label>
+                    <input
+                        type="text"
+                        id="dateFilterInput"
+                        oninput="renderTeacherList()"
+                        placeholder="GG.AA.İİİİ və ya İİİİ-AA-GG"
+                        class="input-field py-2 px-3 text-xs"
+                    />
+                </div>
 
-                <input type="text" id="keywordFilterInput" oninput="renderTeacherList()"
-                    placeholder="Nöqsan, təklif və ya izahat üzrə..." class="input-field py-2 text-xs">
+                <!-- Açar söz Filtri -->
+                <div>
+                    <label for="keywordFilterInput" class="block text-xs font-bold text-[#481322] mb-1.5">
+                        Açar söz (nöqsan, təklif, izahat)
+                    </label>
+                    <input
+                        type="text"
+                        id="keywordFilterInput"
+                        oninput="renderTeacherList()"
+                        placeholder="Açar söz daxil edin..."
+                        class="input-field py-2 px-3 text-xs"
+                    />
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div id="teacher-records-container" class="space-y-4"></div>
-    </main>
-
-    <footer class="bg-[#fffdfb]/95 border-t border-[#dfd4ce] py-4 text-center text-xs text-[#75686d]">
-        Lənkəran Dövlət Peşə Təhsil Mərkəzi &copy; 2026
-    </footer>
+        <!-- Qeydlər Siyahısı -->
+        <main id="teacher-records-container" class="space-y-4">
+            <div class="surface-card py-8 px-4 text-center text-sm text-[#75686d]">
+                Məlumatlar bazadan yüklənir...
+            </div>
+        </main>
+    </div>
 
     <script>
-        const LOCAL_STORAGE_KEY = 'ldptm_monitoring_records_v1';
-
-        const MONITORING_CRITERIA = [
-            { no: 1, title: "Sənədlərin düzgün aparılması, mövzunun meyarlara, plana uyğunluğu", maxScore: 5 },
-            { no: 2, title: "Mövzunu bilmə səviyyəsi, müəllimin ümumi savadlılığı.", maxScore: 10 },
-            { no: 3, title: "Müəllimin pedaqoji və metodiki ustalıq səviyyəsi; empatiyası", maxScore: 5 },
-            { no: 4, title: "Müəllimin nitq qabiliyyəti, xarici görünüşü, davranış tərzi", maxScore: 10 },
-            { no: 5, title: "Tədris olunan mövzunun tələbələrin bilik səviyyəsinə uyğun çatdırılması", maxScore: 10 },
-            { no: 6, title: "Problem situasiyası. Problemin qoyuluşu və həllinin təşkili", maxScore: 5 },
-            { no: 7, title: "Tələbə aktivliyi, tələbələrin dərsdə iştirakı, maraq və intizamı", maxScore: 5 },
-            { no: 8, title: "Materialın tam izahı, qrup işinin təşkili", maxScore: 10 },
-            { no: 9, title: "Əyani və texniki vəsaitlərdən, yeni təlim texnologiyalardan istifadə", maxScore: 10 },
-            { no: 10, title: "Dərsin mərhələli və sistemli quruluşu", maxScore: 10 },
-            { no: 11, title: "Diskussiya və fəal müzakirə mühiti", maxScore: 10 },
-            { no: 12, title: "Tələbə məmnuniyyəti (ən azı 3 (üç) tələbənin 10 bal üzərindən müəllimin dərsinə verdiyi qiymətlərin ortalaması)", maxScore: 10 }
-        ];
-
-        const RAW_SPECIALTIES_LIST = [
-            "Turizm sahəsində iaşə üzrə mütəxəssis",
-            "Mühafizəçi 6 aylıq",
-            "Bitkiçilik mütəxəssisi (Çiyələk bitkisinin becərilməsi) 1 illik",
-            "Avtomobil mühərriklərinin yığıcısı 6 aylıq",
-            "Bitkiçilik mütəxəssisi (Yağlı bitkilərin əkini) 1 illik",
-            "Plastik boru qaynaqçısı 6 aylıq",
-            "Turizm sahəsində iaşə üzrə mütəxəssis 1 illik",
-            "Video çəkiliş üzrə operator 1 illik",
-            "Kiber təhlükəsizlik",
-            "Kargüzarlıq və ofis xidmətləri üzrə mütəxəssis 1 illik",
-            "Xalçaçı 1 illik",
-            "Avtomobil diaqnostikası və təmiri ustası",
-            "Elektrik və hibrid avtomobillərin texniki qulluğu və təmiri üzrə texnik",
-            "Günəş panelləri quraşdırıcısı və təmirçisi",
-            "Avtomobillərin təmiri çilingəri",
-            "Dərzi 2 illik",
-            "Proqramla idarə edilən sənaye avadanlıqlarının texniki istismarı",
-            "Kompüter şəbəkələri və şəbəkə inzibatçılığı",
-            "Arıçı",
-            "İnformasiya texnologiyaları üzrə texniki dəstək mütəxəssisi",
-            "Avtomobillərin təmiri çilingəri-avtomobil sürücüsü",
-            "Qida və içki üzrə nəzarətçi",
-            "Geniş profilli traktorçu-maşinist, təmirçi-çilingər, avtomobil sürücüsü (BC kateqoriyası)",
-            "Kənd təsərrüfatı məhsullarının istehsalı üzrə fermer",
-            "Mühasibat uçotu",
-            "Kompüter sistemlərində proqramlaşdırma",
-            "Dərzi 1 illik",
-            "Kombi-kondisioner ustası 1 illik",
-            "Rabitə quraşdırıcısı-kabelçi 1 illik",
-            "Çilingər-santexnik 1 illik",
-            "Mexaniki yığma işləri üzrə çilingər 1 illik",
-            "Elektrik avadanlıqlarına xidmət və təmir üzrə elektrik montyoru 1 illik",
-            "Elektrik qaz qaynaqçısı 1 illik",
-            "Laborant-mikrobioloq 1 illik",
-            "Aşpaz",
-            "Qənnadçı, şirniyyatçı",
-            "Mehmanxana və restoran işinin təşkili və idarə edilməsi",
-            "Aşpaz 1 illik",
-            "Satış və marketinq",
-            "Baytarlıq və heyvandarlıq işi",
-            "Dayə 1 illik",
-            "Geyim üzrə dizayner 1 illik",
-            "Qənnadçı, şirniyyatçı 1 illik",
-            "Sığorta işçisi 1 illik",
-            "Sənayedə quraşdırma işləri üzrə usta 1 illik",
-            "İnteryer və eksteryerin bədii tərtibatçısı 1 illik",
-            "Avtomobil üzrə elektrik",
-            "Bərbər-vizajist-manikürçü 1 illik",
-            "Əməliyyatçı-mühasib 1 illik",
-            "İnformasiya Kommunikasiya texnologiyaları üzrə texnik",
-            "Binaların tikintisi və istismarı"
-        ];
-
-        const SPECIALTIES_LIST = Array.from(
-            new Set(RAW_SPECIALTIES_LIST.map(s => String(s || '').trim().replace(/\s+/g, ' ')).filter(Boolean))
-        );
-
-        const RAW_TEACHERS_LIST = [
-            "Nurullayev Kamran ÜFM",
-            "Babayeva Sevda ÜFM",
-            "Ağayeva Sevda ÜFM",
-            "Canizadə Milana ÜFM",
-            "Quliyeva Nərmin ÜFM",
-            "Şiriyeva Pərvin ÜFM",
-            "Tağıyeva Səadət ÜFM",
-            "Rəhimov Əjdər ÜFM",
-            "Kişizadə Arzu ÜFM",
-            "Rəşidbəyli Şəbnəm ÜFM",
-            "İsrafilova Xəyalə ÜFM",
-            "Nəsirli Rüqayyə ÜFM",
-            "Əliyeva Arzu ÜFM",
-            "Babakişiyeva Firuzə ÜFM",
-            "Süleymanova Zülfiyyə ÜFM",
-            "Baxşızadə Məryəm ÜFM",
-            "Məmmədli Məmməd ÜFM",
-            "Axundzadə Günel ÜFM",
-            "Lətifova Nailə ÜFM",
-            "İskəndərzadə İlahə ÜFM",
-            "Həbibli Elnurə ÜFM",
-            "Abbasov Pərvin ÜFM",
-            "Əlizadə Jalə İFM",
-            "Əliyeva Təranə İFM",
-            "Hüseynova Şəhla İFM",
-            "Əliyev Ruslan İFM",
-            "Əlizadə Milana İFM",
-            "Sayadova Xəyalə İFM",
-            "Tağızadə Mehriban İFM",
-            "Kazımova Arzu İFM",
-            "Həsənova Günay İFM",
-            "Əliyev Pərviz İFM",
-            "Məmiyeva Sevinc İFM",
-            "Məmmədzadə Əmrah İFM",
-            "Hüseynzadə Nəsibə İFM",
-            "Tağızadə Lalə İFM",
-            "Vəliyev Məsud İFM",
-            "Cavadzadə Sadiqə İFM",
-            "Məmmədova Şəfəq İFM",
-            "Cabbarov İqrar İFM",
-            "Axundov Bəxtiyar İFM",
-            "Səfərova Sədəf İFM",
-            "Babazadə Ruqayyə İFM",
-            "Səmədzadə Ruxsarə İFM",
-            "Beytullayev Sarvan İFM",
-            "Hüseynli Aysu İFM",
-            "Hüseynzadə Fatimə İFM",
-            "Salayzadə Arzu İFM",
-            "Mehtizadə Mirkamran İFM",
-            "Cabbarlı Türkan İFM",
-            "Məmmədli Gülnar İFM",
-            "Əhədova Rahilə İFM",
-            "Fərzəliyeva Ülkər İFM",
-            "Qasımov Fikrət İFM",
-            "Zeynalov Rəşad İFM",
-            "Səfərov Bəxtiyar İFM",
-            "Məmmədov Adəm İFM",
-            "Mehdizadə Ramazan İFM",
-            "Vəliyev Nazim İFM",
-            "Əhmədli Rəvanə İFM",
-            "Babazadə Nuray İFM",
-            "Babayeva Yeganə İFM",
-            "Abdullazadə Kamran İFM",
-            "Əliyev Xaqani İFM",
-            "Əliyeva Gültac İTU",
-            "Əsədzadə Fərid İTU",
-            "Məmmədov Elşən İTU",
-            "Məhərrəmova Pünhanə İTU",
-            "İbrahimov Kəlbi İTU",
-            "Zeynalov Mətləb İTU",
-            "Həsənov Elçin İTU",
-            "Zeynallı Ağakərim İTU",
-            "Məmmədov Ruslan İTU",
-            "Həsənzadə Elvin İTU",
-            "Suidimzadə Nahid İTU",
-            "Əliyev Ramil İTU",
-            "Rzayeva Günəş İTU",
-            "Rəhmanov Ramid İTU",
-            "Hüseynova Diləfruz İTU",
-            "Hüseynov Nurlan İTU",
-            "Babayev Yaşar İTU",
-            "Kərimli Aytac İTU",
-            "Nəcəfova Lalə İTU",
-            "Babayeva Lalə İTU",
-            "Cabbarlı Aysu İTU",
-            "Axundzadə Aygün İTU",
-            "Əskərov Zəfər İTU",
-            "Abdullayev Ramal İTU",
-            "Usmonova Nodira İTU",
-            "Məmmədov Rəfail İTU",
-            "Davudov Etimad İTU",
-            "Qafarov Oruc İTU",
-            "Rəhimov Namiq İTU",
-            "Cabbarova Şəbnəm İTU",
-            "Cabbarlı Cəlal İTU",
-            "Şənmədov Ağakərim İTU",
-            "Zeynallı Zəfər İTU",
-            "Məmmədova Fəridə İTU",
-            "Həbibli Mirxanım İTU",
-            "Tağıyev Xalıqveri İTU"
-        ];
-
-        const TEACHERS_LIST = Array.from(
-            new Set(RAW_TEACHERS_LIST.map(t => String(t || '').trim().replace(/\s+/g, ' ')).filter(Boolean))
-        );
-
+        const API_BASE = '/api/records';
+        let cachedRecords = [];
+        let hasFetchedFromServer = false;
         const expandedTeacherCriteriaRows = new Set();
 
-        function escapeTeacherHtml(str) {
-            return String(str ?? '')
+        const SPECIALTIES_LIST = typeof window.SPECIALTIES_LIST !== 'undefined' && Array.isArray(window.SPECIALTIES_LIST)
+            ? window.SPECIALTIES_LIST
+            : [];
+
+        const TEACHERS_LIST = typeof window.TEACHERS_LIST !== 'undefined' && Array.isArray(window.TEACHERS_LIST)
+            ? window.TEACHERS_LIST
+            : [];
+
+        const MONITORING_CRITERIA = typeof window.MONITORING_CRITERIA !== 'undefined' && Array.isArray(window.MONITORING_CRITERIA)
+            ? window.MONITORING_CRITERIA
+            : Array.from({ length: 12 }, (_, idx) => ({
+                no: idx + 1,
+                title: `Meyar ${idx + 1}`,
+                maxScore: 10
+            }));
+
+        function escapeTeacherHtml(value) {
+            return String(value ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -334,68 +191,58 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function getRecords() {
-            try {
-                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (err) {
-                console.error("LocalStorage oxuma xətası:", err);
-                return [];
-            }
-        }
+        function formatDateDDMMYYYY(rawDate) {
+            if (!rawDate) return '';
+            const str = String(rawDate).trim();
 
-        function saveRecords(records) {
-            try {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(records));
-            } catch (err) {
-                console.error("LocalStorage yazma xətası:", err);
-                throw err;
-            }
-        }
-
-        function updateTeacherNoteInLocal(id, noteText) {
-            const records = getRecords();
-            const next = records.map(r => String(r.id) === String(id) ? { ...r, teacherNote: noteText } : r);
-            saveRecords(next);
-        }
-
-        function formatDateDDMMYYYY(dateStr) {
-            if (!dateStr) return "";
-            const str = String(dateStr).trim();
-
-            const isoMatch = str.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+            const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
             if (isoMatch) {
-                return `${isoMatch[3].padStart(2, "0")}.${isoMatch[2].padStart(2, "0")}.${isoMatch[1]}`;
+                return `${isoMatch[3]}.${isoMatch[2]}.${isoMatch[1]}`;
             }
 
-            const dmyMatch = str.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+            const dmyMatch = str.match(/^(\d{2})[./-](\d{2})[./-](\d{4})$/);
             if (dmyMatch) {
-                return `${dmyMatch[1].padStart(2, "0")}.${dmyMatch[2].padStart(2, "0")}.${dmyMatch[3]}`;
+                return `${dmyMatch[1]}.${dmyMatch[2]}.${dmyMatch[3]}`;
+            }
+
+            const parsed = new Date(str);
+            if (!Number.isNaN(parsed.getTime())) {
+                const dd = String(parsed.getDate()).padStart(2, '0');
+                const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+                const yyyy = parsed.getFullYear();
+                return `${dd}.${mm}.${yyyy}`;
             }
 
             return str;
         }
 
-        function calculateTotalScore(scoresObj) {
-            if (!scoresObj || typeof scoresObj !== 'object') return 0;
-            const rawSum = MONITORING_CRITERIA.reduce((sum, item) => {
-                const val = Number(String(scoresObj[item.no] ?? 0).replace(',', '.'));
-                if (Number.isNaN(val)) return sum;
-                const clamped = Math.max(0, Math.min(item.maxScore, val));
+        function calculateTotalScore(scores) {
+            if (!scores || typeof scores !== 'object') return 0;
+
+            return MONITORING_CRITERIA.reduce((sum, criterion) => {
+                const raw = scores[criterion.no] ?? scores[String(criterion.no)] ?? 0;
+                const num = parseFloat(String(raw).replace(',', '.'));
+                if (Number.isNaN(num)) return sum;
+                const clamped = Math.max(0, Math.min(criterion.maxScore ?? 100, num));
                 return sum + clamped;
             }, 0);
-            return Math.round(rawSum * 100) / 100;
         }
 
         function getScoreLevelBadge(score) {
-            if (score >= 80) {
+            const numericScore = Number(score);
+            if (Number.isNaN(numericScore)) {
+                return {
+                    label: "Nəticə yoxdur",
+                    classes: "bg-slate-100 text-slate-700 border-slate-200"
+                };
+            }
+            if (numericScore >= 80) {
                 return {
                     label: "Yüksək nəticə",
                     classes: "bg-emerald-100 text-emerald-800 border-emerald-200"
                 };
             }
-            if (score >= 60) {
+            if (numericScore >= 60) {
                 return {
                     label: "Kafi nəticə",
                     classes: "bg-amber-100 text-amber-800 border-amber-200"
@@ -407,6 +254,15 @@
             };
         }
 
+        function getRecords() {
+            return Array.isArray(cachedRecords) ? cachedRecords : [];
+        }
+
+        function setServerCache(records) {
+            cachedRecords = Array.isArray(records) ? records : [];
+            hasFetchedFromServer = true;
+        }
+
         function populateSpecialtySelect(selectId, defaultOptionText = "Bütün ixtisaslar") {
             const selectEl = document.getElementById(selectId);
             if (!selectEl) return;
@@ -416,12 +272,19 @@
                 .map(r => (r && (r.specialty || r.subjectOrGroup) ? String(r.specialty || r.subjectOrGroup).trim() : ""))
                 .filter(Boolean);
 
-            const merged = Array.from(new Set([...SPECIALTIES_LIST, ...fromRecords]));
+            const seen = new Set();
+            const merged = [...SPECIALTIES_LIST, ...fromRecords].filter(item => {
+                const key = item.toLocaleLowerCase('az');
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
 
-            selectEl.innerHTML = `<option value="">${escapeTeacherHtml(defaultOptionText)}</option>` +
+            selectEl.innerHTML =
+                `<option value="">${escapeTeacherHtml(defaultOptionText)}</option>` +
                 merged.map(item => `<option value="${escapeTeacherHtml(item)}">${escapeTeacherHtml(item)}</option>`).join('');
 
-            if (currentValue) {
+            if (currentValue && Array.from(selectEl.options).some(opt => opt.value === currentValue)) {
                 selectEl.value = currentValue;
             }
         }
@@ -431,8 +294,17 @@
                 .map(r => (r && r.teacher ? String(r.teacher).trim().replace(/\s+/g, ' ') : ""))
                 .filter(Boolean);
 
-            return Array.from(new Set([...TEACHERS_LIST, ...fromRecords]))
-                .sort((a, b) => a.localeCompare(b, 'az'));
+            const mapByKey = new Map();
+            [...TEACHERS_LIST, ...fromRecords].forEach(name => {
+                const cleaned = String(name).trim().replace(/\s+/g, ' ');
+                if (!cleaned) return;
+                const key = cleaned.toLocaleLowerCase('az');
+                if (!mapByKey.has(key)) {
+                    mapByKey.set(key, cleaned);
+                }
+            });
+
+            return Array.from(mapByKey.values()).sort((a, b) => a.localeCompare(b, 'az'));
         }
 
         function getTeacherFilterNames() {
@@ -443,9 +315,9 @@
             const listEl = document.getElementById('teacher-filter-dropdown-list');
             if (!listEl) return;
 
-            const query = filterText.toLowerCase().trim();
+            const query = String(filterText || '').toLocaleLowerCase('az').trim();
             const matches = getTeacherFilterNames().filter(name =>
-                !query || name.toLowerCase().includes(query)
+                !query || name.toLocaleLowerCase('az').includes(query)
             );
 
             const allOptionHtml = `
@@ -519,7 +391,7 @@
             renderTeacherList();
         }
 
-        function saveTeacherNote(id) {
+        async function saveTeacherNote(id) {
             const inputEl = document.getElementById(`note-input-${id}`);
             if (!inputEl) return;
 
@@ -530,10 +402,10 @@
             }
 
             try {
-                updateTeacherNoteInLocal(id, noteText);
-                renderTeacherList();
+                await patchTeacherNoteOnServer(id, noteText);
                 alert("İzahat yadda saxlanıldı.");
-            } catch {
+            } catch (err) {
+                console.error(err);
                 alert("İzahatı yadda saxlayarkən xəta baş verdi.");
             }
         }
@@ -544,11 +416,15 @@
                 window.print();
                 return;
             }
+
             document.querySelectorAll('.record-card').forEach(el => el.classList.remove('print-target'));
             cardEl.classList.add('print-target');
             document.body.classList.add('printing-single-card');
 
+            let cleanedUp = false;
             const cleanup = () => {
+                if (cleanedUp) return;
+                cleanedUp = true;
                 document.body.classList.remove('printing-single-card');
                 cardEl.classList.remove('print-target');
                 window.removeEventListener('afterprint', cleanup);
@@ -559,34 +435,66 @@
             setTimeout(cleanup, 1000);
         }
 
+        function bindTeacherListActions(container) {
+            container.querySelectorAll('[data-action="toggle-criteria"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const recordId = btn.getAttribute('data-record-id');
+                    if (recordId !== null) toggleTeacherCriteriaRow(recordId);
+                });
+            });
+
+            container.querySelectorAll('[data-action="save-note"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const recordId = btn.getAttribute('data-record-id');
+                    if (recordId !== null) saveTeacherNote(recordId);
+                });
+            });
+
+            container.querySelectorAll('[data-action="print-card"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cardId = btn.getAttribute('data-card-id');
+                    if (cardId) printSingleRecordCard(cardId);
+                });
+            });
+        }
+
         function renderTeacherList() {
             const container = document.getElementById('teacher-records-container');
             if (!container) return;
 
-            const teacherQuery = (document.getElementById('teacherSearchInput')?.value || '').toLowerCase().trim();
-            const specialtyQuery = (document.getElementById('specialtyFilterSelect')?.value || '').toLowerCase().trim();
+            if (!hasFetchedFromServer) {
+                container.innerHTML = `
+                    <div class="surface-card py-8 px-4 text-center text-sm text-[#75686d]">
+                        Məlumatlar bazadan yüklənir...
+                    </div>
+                `;
+                return;
+            }
+
+            const teacherQuery = (document.getElementById('teacherSearchInput')?.value || '').toLocaleLowerCase('az').trim();
+            const specialtyQuery = (document.getElementById('specialtyFilterSelect')?.value || '').toLocaleLowerCase('az').trim();
             const dateQuery = (document.getElementById('dateFilterInput')?.value || '').trim();
-            const normalizedDateQuery = formatDateDDMMYYYY(dateQuery).toLowerCase();
-            const keywordQuery = (document.getElementById('keywordFilterInput')?.value || '').toLowerCase().trim();
+            const normalizedDateQuery = formatDateDDMMYYYY(dateQuery).toLocaleLowerCase('az');
+            const keywordQuery = (document.getElementById('keywordFilterInput')?.value || '').toLocaleLowerCase('az').trim();
 
             const records = getRecords().filter(r => {
-                const displayDate = formatDateDDMMYYYY(r.date).toLowerCase();
-                const specialtyText = (r.specialty || r.subjectOrGroup || '').toLowerCase();
-                const deficienciesText = (r.deficiencies || r.observations || '').toLowerCase();
-                const suggestionsText = (r.suggestions || '').toLowerCase();
-                const teacherNoteText = (r.teacherNote || '').toLowerCase();
+                const displayDate = formatDateDDMMYYYY(r.date).toLocaleLowerCase('az');
+                const specialtyText = (r.specialty || r.subjectOrGroup || '').toLocaleLowerCase('az');
+                const deficienciesText = (r.deficiencies || r.observations || '').toLocaleLowerCase('az');
+                const suggestionsText = (r.suggestions || '').toLocaleLowerCase('az');
+                const teacherNoteText = (r.teacherNote || '').toLocaleLowerCase('az');
 
-                const matchesTeacher = !teacherQuery || (r.teacher || '').toLowerCase().includes(teacherQuery);
+                const matchesTeacher = !teacherQuery || (r.teacher || '').toLocaleLowerCase('az').includes(teacherQuery);
                 const matchesSpecialty = !specialtyQuery || specialtyText.includes(specialtyQuery);
                 const matchesDate = !dateQuery ||
                     displayDate.includes(normalizedDateQuery) ||
-                    displayDate.includes(dateQuery.toLowerCase());
+                    displayDate.includes(dateQuery.toLocaleLowerCase('az'));
                 const matchesKeyword = !keywordQuery ||
                     deficienciesText.includes(keywordQuery) ||
                     suggestionsText.includes(keywordQuery) ||
                     teacherNoteText.includes(keywordQuery) ||
-                    (r.lessonOrganization || '').toLowerCase().includes(keywordQuery) ||
-                    (r.documentPreparation || '').toLowerCase().includes(keywordQuery);
+                    (r.lessonOrganization || '').toLocaleLowerCase('az').includes(keywordQuery) ||
+                    (r.documentPreparation || '').toLocaleLowerCase('az').includes(keywordQuery);
 
                 return matchesTeacher && matchesSpecialty && matchesDate && matchesKeyword;
             });
@@ -630,7 +538,7 @@
                 }).join('');
 
                 return `
-                    <div id="${cardId}" class="record-card surface-card overflow-hidden">
+                    <div id="${escapeTeacherHtml(cardId)}" class="record-card surface-card overflow-hidden">
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse table-auto">
                                 <thead>
@@ -666,7 +574,7 @@
                                             <div class="mt-1">
                                                 <span class="inline-block text-[10px] leading-tight px-1.5 py-0.5 rounded border font-semibold ${escapeTeacherHtml(badge.classes)}">${escapeTeacherHtml(badge.label)}</span>
                                             </div>
-                                            <button type="button" onclick="toggleTeacherCriteriaRow('${safeId}')"
+                                            <button type="button" data-action="toggle-criteria" data-record-id="${safeId}"
                                                 class="mt-1.5 px-2 py-1 rounded bg-rose-50 text-[#7f1d1d] hover:bg-rose-100 border border-rose-200 text-[11px] font-semibold transition no-print">
                                                 ${isExpanded ? "Gizlə" : "12 meyar"}
                                             </button>
@@ -682,14 +590,14 @@
                                                 <input type="text" id="note-input-${safeId}" value="${escapeTeacherHtml(teacherNoteText)}"
                                                     placeholder="İzahat yazın..."
                                                     class="input-field py-1.5 px-2 text-xs">
-                                                <button type="button" onclick="saveTeacherNote('${safeId}')"
+                                                <button type="button" data-action="save-note" data-record-id="${safeId}"
                                                     class="btn-primary px-2.5 py-1.5 text-[11px] w-full">
                                                     ${teacherNoteText ? "Yenilə" : "Göndər"}
                                                 </button>
                                             </div>
                                         </td>
                                         <td class="py-3 px-3 text-center whitespace-nowrap no-print">
-                                            <button type="button" onclick="printSingleRecordCard('${escapeTeacherHtml(cardId)}')"
+                                            <button type="button" data-action="print-card" data-card-id="${escapeTeacherHtml(cardId)}"
                                                 class="px-2.5 py-1 rounded text-[11px] font-semibold border border-[#cbbab1] text-[#43393d] hover:bg-[#faf7f5] transition">
                                                 Çap
                                             </button>
@@ -702,7 +610,7 @@
                                                     <span class="text-xs font-extrabold text-[#481322]">
                                                         ${escapeTeacherHtml(r.teacher)} — 12 Meyar üzrə Bal Bölgüsü (Yekun: ${escapeTeacherHtml(total)} / 100)
                                                     </span>
-                                                    <button type="button" onclick="toggleTeacherCriteriaRow('${safeId}')"
+                                                    <button type="button" data-action="toggle-criteria" data-record-id="${safeId}"
                                                         class="text-xs font-semibold text-[#7f1d1d] hover:underline no-print">
                                                         Bağla
                                                     </button>
@@ -719,103 +627,88 @@
                     </div>
                 `;
             }).join('');
+
+            bindTeacherListActions(container);
         }
 
-        window.addEventListener('storage', (e) => {
-            if (e.key === LOCAL_STORAGE_KEY) {
-                populateSpecialtySelect('specialtyFilterSelect', 'Bütün ixtisaslar');
-                const listEl = document.getElementById('teacher-filter-dropdown-list');
-                if (listEl && !listEl.classList.contains('hidden')) {
-                    const currentVal = document.getElementById('teacherSearchInput')?.value || '';
-                    renderTeacherFilterDropdownItems(currentVal);
-                }
-                renderTeacherList();
-            }
-        });
+        function refreshViewsAfterSync() {
+            if (typeof updateAdminStats === 'function') updateAdminStats();
+            if (typeof renderAdminList === 'function') renderAdminList();
+            renderTeacherList();
+            populateSpecialtySelect('specialtyFilterSelect', 'Bütün ixtisaslar');
 
-        document.addEventListener('DOMContentLoaded', () => {
+            const listEl = document.getElementById('teacher-filter-dropdown-list');
+            if (listEl && !listEl.classList.contains('hidden')) {
+                const currentVal = document.getElementById('teacherSearchInput')?.value || '';
+                renderTeacherFilterDropdownItems(currentVal);
+            }
+        }
+
+        async function fetchRecordsFromSupabase() {
+            try {
+                const res = await fetch(API_BASE, { cache: 'no-store' });
+                if (!res.ok) throw new Error('API cavabı uğursuz oldu');
+                const rows = await res.json();
+                setServerCache(rows);
+            } catch (err) {
+                console.error('Supabase-dən məlumat çəkilə bilmədi:', err);
+                if (!hasFetchedFromServer) {
+                    cachedRecords = [];
+                    hasFetchedFromServer = true;
+                }
+            }
+            refreshViewsAfterSync();
+        }
+
+        async function createRecordOnServer(record) {
+            const res = await fetch(API_BASE, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(record)
+            });
+            if (!res.ok) throw new Error('Qeyd əlavə edilə bilmədi');
+            await fetchRecordsFromSupabase();
+        }
+
+        async function updateRecordOnServer(id, payload) {
+            const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Qeyd yenilənə bilmədi');
+            await fetchRecordsFromSupabase();
+        }
+
+        async function patchTeacherNoteOnServer(id, teacherNote) {
+            const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}/note`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ teacherNote })
+            });
+            if (!res.ok) throw new Error('İzahat yenilənə bilmədi');
+            await fetchRecordsFromSupabase();
+        }
+
+        async function deleteRecordOnServer(id) {
+            const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
+                method: 'DELETE'
+            });
+            if (!res.ok) throw new Error('Qeyd silinə bilmədi');
+            await fetchRecordsFromSupabase();
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const refreshBtn = document.getElementById('refreshRecordsBtn');
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', () => fetchRecordsFromSupabase());
+            }
+
             populateSpecialtySelect('specialtyFilterSelect', 'Bütün ixtisaslar');
             renderTeacherFilterDropdownItems('');
             renderTeacherList();
+            await fetchRecordsFromSupabase();
         });
-        const API_BASE = '/api/records';
-let cachedRecords = [];
-
-function getRecords() {
-    if (cachedRecords.length > 0) return cachedRecords;
-    try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-    } catch {
-        return [];
-    }
-}
-
-function setLocalCache(records) {
-    cachedRecords = Array.isArray(records) ? records : [];
-    try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cachedRecords));
-    } catch {}
-}
-
-async function fetchRecordsFromSupabase() {
-    try {
-        const res = await fetch(API_BASE, { cache: 'no-store' });
-        if (!res.ok) throw new Error('API cavabı uğursuz oldu');
-        const rows = await res.json();
-        setLocalCache(rows);
-    } catch (err) {
-        console.warn('Supabase-dən oxuma alınmadı, localStorage istifadə olunur:', err);
-        cachedRecords = getRecords();
-    }
-    if (typeof updateAdminStats === 'function') updateAdminStats();
-    if (typeof renderAdminList === 'function') renderAdminList();
-    if (typeof renderTeacherList === 'function') renderTeacherList();
-    if (typeof populateSpecialtySelect === 'function') {
-        const selId = document.getElementById('specialtySelect') ? 'specialtySelect' : 'specialtyFilterSelect';
-        if (selId) populateSpecialtySelect(selId, selId === 'specialtySelect' ? 'İxtisas seçin...' : 'Bütün ixtisaslar');
-    }
-}
-
-async function createRecordOnServer(record) {
-    const res = await fetch(API_BASE, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(record)
-    });
-    if (!res.ok) throw new Error('Qeyd əlavə edilə bilmədi');
-    await fetchRecordsFromSupabase();
-}
-
-async function updateRecordOnServer(id, payload) {
-    const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error('Qeyd yenilənə bilmədi');
-    await fetchRecordsFromSupabase();
-}
-
-async function patchTeacherNoteOnServer(id, teacherNote) {
-    const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}/note`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ teacherNote })
-    });
-    if (!res.ok) throw new Error('İzahat yenilənə bilmədi');
-    await fetchRecordsFromSupabase();
-}
-
-async function deleteRecordOnServer(id) {
-    const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
-        method: 'DELETE'
-    });
-    if (!res.ok) throw new Error('Qeyd silinə bilmədi');
-    await fetchRecordsFromSupabase();
-}
-
     </script>
 </body>
 </html>
