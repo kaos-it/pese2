@@ -98,18 +98,24 @@ function calculateTotalScore(scoresObj) {
 function getScoreLevelBadge(score) {
     if (score >= 80) {
         return {
-            label: "Yüksək nəticə",
+            label: "Əla",
             classes: "bg-emerald-100 text-emerald-800 border-emerald-200"
         };
     }
-    if (score >= 60) {
+    if (score >= 65) {
         return {
-            label: "Kafi nəticə",
+            label: "Yaxşı",
+            classes: "bg-sky-100 text-sky-800 border-sky-200"
+        };
+    }
+    if (score >= 50) {
+        return {
+            label: "Kafi",
             classes: "bg-amber-100 text-amber-800 border-amber-200"
         };
     }
     return {
-        label: "Təkmilləşdirilməli",
+        label: "qeyri-kafi",
         classes: "bg-rose-100 text-rose-800 border-rose-200"
     };
 }

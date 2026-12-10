@@ -152,7 +152,7 @@
 
                 <form onsubmit="submitMonitoringForm(event)" class="space-y-6">
                     <!-- Əsas məlumatlar -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-[#43393d] mb-1.5">Tarix (gün.ay.il)</label>
                             <input type="text" id="monitoringDate" required placeholder="09.12.2026" class="input-field">
@@ -179,30 +179,18 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Davamiyyət (%)</label>
-                            <input type="number" id="attendancePercent" min="0" max="100" step="0.1" placeholder="Məs: 92" class="input-field">
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Dərsdə iştirak etməyən tələbə sayı</label>
+                            <input type="number" id="attendancePercent" min="0" max="100" step="0.1" placeholder="Məs: 9" class="input-field">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-[#43393d] mb-1.5">Monitorinqi aparan şəxs</label>
                             <input type="text" id="inspectorName" required placeholder="Məs: Məmmədov Elçin" class="input-field">
                         </div>
-                    </div>
-
-                    <!-- Dərsin təşkili və sənədlərin hazırlığı -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Dərsin təşkili</label>
-                            <textarea id="lessonOrganization" rows="2"
-                                placeholder="Dərsin planlaşdırılması, vaxtın bölgüsü, fəallıq və metodiki yanaşma..."
-                                class="input-field"></textarea>
-                        </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Sənədlərin hazırlığı</label>
-                            <textarea id="documentPreparation" rows="2"
-                                placeholder="Jurnal, dərs planı, sillabus/proqram, tapşırıq və qiymətləndirmə sənədləri..."
-                                class="input-field"></textarea>
+                            <label class="block text-xs font-bold text-[#43393d] mb-1.5">Fənnin adı</label>
+                            <input type="text" id="subjectName" placeholder="Məs: Veb proqramlaşdırma" class="input-field">
                         </div>
                     </div>
 
@@ -268,7 +256,7 @@
                     <h3 class="text-lg font-bold text-[#1f1a1d]">Monitorinq Qeydləri Cədvəli</h3>
                     <div class="w-full sm:w-80 no-print">
                         <input type="text" id="adminSearchInput" oninput="renderAdminList()"
-                            placeholder="Tarix, ixtisas, müəllim və ya nöqsan üzrə axtar..." class="input-field">
+                            placeholder="Tarix, ixtisas, fənn, müəllim və ya nöqsan üzrə axtar..." class="input-field">
                     </div>
                 </div>
 
@@ -279,10 +267,9 @@
                                 <tr class="bg-[#481322] text-white text-xs font-bold">
                                     <th class="py-3 px-3 whitespace-nowrap">Tarix</th>
                                     <th class="py-3 px-3 whitespace-nowrap">İxtisas</th>
+                                    <th class="py-3 px-3 whitespace-nowrap">Fənnin adı</th>
                                     <th class="py-3 px-3 whitespace-nowrap">Müəllim adı</th>
-                                    <th class="py-3 px-3 text-center whitespace-nowrap">Davamiyyət</th>
-                                    <th class="py-3 px-3 whitespace-nowrap">Dərsin təşkili</th>
-                                    <th class="py-3 px-3 whitespace-nowrap">Sənədlərin hazırlığı</th>
+                                    <th class="py-3 px-3 text-center whitespace-nowrap">Dərsdə iştirak etməyən tələbə sayı</th>
                                     <th class="py-3 px-3 whitespace-nowrap">Nöqsanlar</th>
                                     <th class="py-3 px-3 whitespace-nowrap">Təkliflər</th>
                                     <th class="py-3 px-3 whitespace-nowrap">Müəllimin izahatı</th>
@@ -292,7 +279,7 @@
                             </thead>
                             <tbody id="admin-records-tbody" class="divide-y divide-[#dfd4ce] text-xs bg-[#fffdfb]">
                                 <tr>
-                                    <td colspan="11" class="py-8 px-4 text-center text-sm text-[#75686d]">
+                                    <td colspan="10" class="py-8 px-4 text-center text-sm text-[#75686d]">
                                         Baza məlumatları yüklənir...
                                     </td>
                                 </tr>
@@ -327,57 +314,159 @@
         ];
 
         const RAW_SPECIALTIES_LIST = [
-            "Turizm sahəsində iaşə üzrə mütəxəssis",
-            "Mühafizəçi 6 aylıq",
-            "Bitkiçilik mütəxəssisi (Çiyələk bitkisinin becərilməsi) 1 illik",
-            "Avtomobil mühərriklərinin yığıcısı 6 aylıq",
-            "Bitkiçilik mütəxəssisi (Yağlı bitkilərin əkini) 1 illik",
-            "Plastik boru qaynaqçısı 6 aylıq",
-            "Turizm sahəsində iaşə üzrə mütəxəssis 1 illik",
-            "Video çəkiliş üzrə operator 1 illik",
-            "Kiber təhlükəsizlik",
-            "Kargüzarlıq və ofis xidmətləri üzrə mütəxəssis 1 illik",
-            "Xalçaçı 1 illik",
-            "Avtomobil diaqnostikası və təmiri ustası",
-            "Elektrik və hibrid avtomobillərin texniki qulluğu və təmiri üzrə texnik",
-            "Günəş panelləri quraşdırıcısı və təmirçisi",
-            "Avtomobillərin təmiri çilingəri",
-            "Dərzi 2 illik",
-            "Proqramla idarə edilən sənaye avadanlıqlarının texniki istismarı",
-            "Kompüter şəbəkələri və şəbəkə inzibatçılığı",
-            "Arıçı",
-            "İnformasiya texnologiyaları üzrə texniki dəstək mütəxəssisi",
-            "Avtomobillərin təmiri çilingəri-avtomobil sürücüsü",
-            "Qida və içki üzrə nəzarətçi",
-            "Geniş profilli traktorçu-maşinist, təmirçi-çilingər, avtomobil sürücüsü (BC kateqoriyası)",
-            "Kənd təsərrüfatı məhsullarının istehsalı üzrə fermer",
-            "Mühasibat uçotu",
-            "Kompüter sistemlərində proqramlaşdırma",
-            "Dərzi 1 illik",
-            "Kombi-kondisioner ustası 1 illik",
-            "Rabitə quraşdırıcısı-kabelçi 1 illik",
-            "Çilingər-santexnik 1 illik",
-            "Mexaniki yığma işləri üzrə çilingər 1 illik",
-            "Elektrik avadanlıqlarına xidmət və təmir üzrə elektrik montyoru 1 illik",
-            "Elektrik qaz qaynaqçısı 1 illik",
-            "Laborant-mikrobioloq 1 illik",
-            "Aşpaz",
-            "Qənnadçı, şirniyyatçı",
-            "Mehmanxana və restoran işinin təşkili və idarə edilməsi",
-            "Aşpaz 1 illik",
-            "Satış və marketinq",
-            "Baytarlıq və heyvandarlıq işi",
-            "Dayə 1 illik",
-            "Geyim üzrə dizayner 1 illik",
-            "Qənnadçı, şirniyyatçı 1 illik",
-            "Sığorta işçisi 1 illik",
-            "Sənayedə quraşdırma işləri üzrə usta 1 illik",
-            "İnteryer və eksteryerin bədii tərtibatçısı 1 illik",
-            "Avtomobil üzrə elektrik",
-            "Bərbər-vizajist-manikürçü 1 illik",
-            "Əməliyyatçı-mühasib 1 illik",
-            "İnformasiya Kommunikasiya texnologiyaları üzrə texnik",
-            "Binaların tikintisi və istismarı"
+            "1-ci kurs \"Turizm sahəsində iaşə üzrə mütəxəssis\"",
+            "2-ci kurs \"Turizm sahəsində iaşə üzrə mütəxəssis\"",
+            "3-cü kurs \"Turizm sahəsində iaşə üzrə mütəxəssis\"",
+            "1-ci kurs \"Mühafizəçi 6 aylıq\"",
+            "2-ci kurs \"Mühafizəçi 6 aylıq\"",
+            "3-cü kurs \"Mühafizəçi 6 aylıq\"",
+            "1-ci kurs \"Bitkiçilik mütəxəssisi (Çiyələk bitkisinin becərilməsi) 1 illik\"",
+            "2-ci kurs \"Bitkiçilik mütəxəssisi (Çiyələk bitkisinin becərilməsi) 1 illik\"",
+            "3-cü kurs \"Bitkiçilik mütəxəssisi (Çiyələk bitkisinin becərilməsi) 1 illik\"",
+            "1-ci kurs \"Avtomobil mühərriklərinin yığıcısı 6 aylıq\"",
+            "2-ci kurs \"Avtomobil mühərriklərinin yığıcısı 6 aylıq\"",
+            "3-cü kurs \"Avtomobil mühərriklərinin yığıcısı 6 aylıq\"",
+            "1-ci kurs \"Bitkiçilik mütəxəssisi (Yağlı bitkilərin əkini) 1 illik\"",
+            "2-ci kurs \"Bitkiçilik mütəxəssisi (Yağlı bitkilərin əkini) 1 illik\"",
+            "3-cü kurs \"Bitkiçilik mütəxəssisi (Yağlı bitkilərin əkini) 1 illik\"",
+            "1-ci kurs \"Plastik boru qaynaqçısı 6 aylıq\"",
+            "2-ci kurs \"Plastik boru qaynaqçısı 6 aylıq\"",
+            "3-cü kurs \"Plastik boru qaynaqçısı 6 aylıq\"",
+            "1-ci kurs \"Turizm sahəsində iaşə üzrə mütəxəssis 1 illik\"",
+            "2-ci kurs \"Turizm sahəsində iaşə üzrə mütəxəssis 1 illik\"",
+            "3-cü kurs \"Turizm sahəsində iaşə üzrə mütəxəssis 1 illik\"",
+            "1-ci kurs \"Video çəkiliş üzrə operator 1 illik\"",
+            "2-ci kurs \"Video çəkiliş üzrə operator 1 illik\"",
+            "3-cü kurs \"Video çəkiliş üzrə operator 1 illik\"",
+            "1-ci kurs \"Kiber təhlükəsizlik\"",
+            "2-ci kurs \"Kiber təhlükəsizlik\"",
+            "3-cü kurs \"Kiber təhlükəsizlik\"",
+            "1-ci kurs \"Kargüzarlıq və ofis xidmətləri üzrə mütəxəssis 1 illik\"",
+            "2-ci kurs \"Kargüzarlıq və ofis xidmətləri üzrə mütəxəssis 1 illik\"",
+            "3-cü kurs \"Kargüzarlıq və ofis xidmətləri üzrə mütəxəssis 1 illik\"",
+            "1-ci kurs \"Xalçaçı 1 illik\"",
+            "2-ci kurs \"Xalçaçı 1 illik\"",
+            "3-cü kurs \"Xalçaçı 1 illik\"",
+            "1-ci kurs \"Avtomobil diaqnostikası və təmiri ustası\"",
+            "2-ci kurs \"Avtomobil diaqnostikası və təmiri ustası\"",
+            "3-cü kurs \"Avtomobil diaqnostikası və təmiri ustası\"",
+            "1-ci kurs \"Elektrik və hibrid avtomobillərin texniki qulluğu və təmiri üzrə texnik\"",
+            "2-ci kurs \"Elektrik və hibrid avtomobillərin texniki qulluğu və təmiri üzrə texnik\"",
+            "3-cü kurs \"Elektrik və hibrid avtomobillərin texniki qulluğu və təmiri üzrə texnik\"",
+            "1-ci kurs \"Günəş panelləri quraşdırıcısı və təmirçisi\"",
+            "2-ci kurs \"Günəş panelləri quraşdırıcısı və təmirçisi\"",
+            "3-cü kurs \"Günəş panelləri quraşdırıcısı və təmirçisi\"",
+            "1-ci kurs \"Avtomobillərin təmiri çilingəri\"",
+            "2-ci kurs \"Avtomobillərin təmiri çilingəri\"",
+            "3-cü kurs \"Avtomobillərin təmiri çilingəri\"",
+            "1-ci kurs \"Dərzi 2 illik\"",
+            "2-ci kurs \"Dərzi 2 illik\"",
+            "3-cü kurs \"Dərzi 2 illik\"",
+            "1-ci kurs \"Proqramla idarə edilən sənaye avadanlıqlarının texniki istismarı\"",
+            "2-ci kurs \"Proqramla idarə edilən sənaye avadanlıqlarının texniki istismarı\"",
+            "3-cü kurs \"Proqramla idarə edilən sənaye avadanlıqlarının texniki istismarı\"",
+            "1-ci kurs \"Kompüter şəbəkələri və şəbəkə inzibatçılığı\"",
+            "2-ci kurs \"Kompüter şəbəkələri və şəbəkə inzibatçılığı\"",
+            "3-cü kurs \"Kompüter şəbəkələri və şəbəkə inzibatçılığı\"",
+            "1-ci kurs \"Arıçı\"",
+            "2-ci kurs \"Arıçı\"",
+            "3-cü kurs \"Arıçı\"",
+            "1-ci kurs \"İnformasiya texnologiyaları üzrə texniki dəstək mütəxəssisi\"",
+            "2-ci kurs \"İnformasiya texnologiyaları üzrə texniki dəstək mütəxəssisi\"",
+            "3-cü kurs \"İnformasiya texnologiyaları üzrə texniki dəstək mütəxəssisi\"",
+            "1-ci kurs \"Avtomobillərin təmiri çilingəri-avtomobil sürücüsü\"",
+            "2-ci kurs \"Avtomobillərin təmiri çilingəri-avtomobil sürücüsü\"",
+            "3-cü kurs \"Avtomobillərin təmiri çilingəri-avtomobil sürücüsü\"",
+            "1-ci kurs \"Qida və içki üzrə nəzarətçi\"",
+            "2-ci kurs \"Qida və içki üzrə nəzarətçi\"",
+            "3-cü kurs \"Qida və içki üzrə nəzarətçi\"",
+            "1-ci kurs \"Geniş profilli traktorçu-maşinist, təmirçi-çilingər, avtomobil sürücüsü (BC kateqoriyası)\"",
+            "2-ci kurs \"Geniş profilli traktorçu-maşinist, təmirçi-çilingər, avtomobil sürücüsü (BC kateqoriyası)\"",
+            "3-cü kurs \"Geniş profilli traktorçu-maşinist, təmirçi-çilingər, avtomobil sürücüsü (BC kateqoriyası)\"",
+            "1-ci kurs \"Kənd təsərrüfatı məhsullarının istehsalı üzrə fermer\"",
+            "2-ci kurs \"Kənd təsərrüfatı məhsullarının istehsalı üzrə fermer\"",
+            "3-cü kurs \"Kənd təsərrüfatı məhsullarının istehsalı üzrə fermer\"",
+            "1-ci kurs \"Mühasibat uçotu\"",
+            "2-ci kurs \"Mühasibat uçotu\"",
+            "3-cü kurs \"Mühasibat uçotu\"",
+            "1-ci kurs \"Kompüter sistemlərində proqramlaşdırma\"",
+            "2-ci kurs \"Kompüter sistemlərində proqramlaşdırma\"",
+            "3-cü kurs \"Kompüter sistemlərində proqramlaşdırma\"",
+            "1-ci kurs \"Dərzi 1 illik\"",
+            "2-ci kurs \"Dərzi 1 illik\"",
+            "3-cü kurs \"Dərzi 1 illik\"",
+            "1-ci kurs \"Kombi-kondisioner ustası 1 illik\"",
+            "2-ci kurs \"Kombi-kondisioner ustası 1 illik\"",
+            "3-cü kurs \"Kombi-kondisioner ustası 1 illik\"",
+            "1-ci kurs \"Rabitə quraşdırıcısı-kabelçi 1 illik\"",
+            "2-ci kurs \"Rabitə quraşdırıcısı-kabelçi 1 illik\"",
+            "3-cü kurs \"Rabitə quraşdırıcısı-kabelçi 1 illik\"",
+            "1-ci kurs \"Çilingər-santexnik 1 illik\"",
+            "2-ci kurs \"Çilingər-santexnik 1 illik\"",
+            "3-cü kurs \"Çilingər-santexnik 1 illik\"",
+            "1-ci kurs \"Mexaniki yığma işləri üzrə çilingər 1 illik\"",
+            "2-ci kurs \"Mexaniki yığma işləri üzrə çilingər 1 illik\"",
+            "3-cü kurs \"Mexaniki yığma işləri üzrə çilingər 1 illik\"",
+            "1-ci kurs \"Elektrik avadanlıqlarına xidmət və təmir üzrə elektrik montyoru 1 illik\"",
+            "2-ci kurs \"Elektrik avadanlıqlarına xidmət və təmir üzrə elektrik montyoru 1 illik\"",
+            "3-cü kurs \"Elektrik avadanlıqlarına xidmət və təmir üzrə elektrik montyoru 1 illik\"",
+            "1-ci kurs \"Elektrik qaz qaynaqçısı 1 illik\"",
+            "2-ci kurs \"Elektrik qaz qaynaqçısı 1 illik\"",
+            "3-cü kurs \"Elektrik qaz qaynaqçısı 1 illik\"",
+            "1-ci kurs \"Laborant-mikrobioloq 1 illik\"",
+            "2-ci kurs \"Laborant-mikrobioloq 1 illik\"",
+            "3-cü kurs \"Laborant-mikrobioloq 1 illik\"",
+            "1-ci kurs \"Aşpaz\"",
+            "2-ci kurs \"Aşpaz\"",
+            "3-cü kurs \"Aşpaz\"",
+            "1-ci kurs \"Qənnadçı, şirniyyatçı\"",
+            "2-ci kurs \"Qənnadçı, şirniyyatçı\"",
+            "3-cü kurs \"Qənnadçı, şirniyyatçı\"",
+            "1-ci kurs \"Mehmanxana və restoran işinin təşkili və idarə edilməsi\"",
+            "2-ci kurs \"Mehmanxana və restoran işinin təşkili və idarə edilməsi\"",
+            "3-cü kurs \"Mehmanxana və restoran işinin təşkili və idarə edilməsi\"",
+            "1-ci kurs \"Aşpaz 1 illik\"",
+            "2-ci kurs \"Aşpaz 1 illik\"",
+            "3-cü kurs \"Aşpaz 1 illik\"",
+            "1-ci kurs \"Satış və marketinq\"",
+            "2-ci kurs \"Satış və marketinq\"",
+            "3-cü kurs \"Satış və marketinq\"",
+            "1-ci kurs \"Baytarlıq və heyvandarlıq işi\"",
+            "2-ci kurs \"Baytarlıq və heyvandarlıq işi\"",
+            "3-cü kurs \"Baytarlıq və heyvandarlıq işi\"",
+            "1-ci kurs \"Dayə 1 illik\"",
+            "2-ci kurs \"Dayə 1 illik\"",
+            "3-cü kurs \"Dayə 1 illik\"",
+            "1-ci kurs \"Geyim üzrə dizayner 1 illik\"",
+            "2-ci kurs \"Geyim üzrə dizayner 1 illik\"",
+            "3-cü kurs \"Geyim üzrə dizayner 1 illik\"",
+            "1-ci kurs \"Qənnadçı, şirniyyatçı 1 illik\"",
+            "2-ci kurs \"Qənnadçı, şirniyyatçı 1 illik\"",
+            "3-cü kurs \"Qənnadçı, şirniyyatçı 1 illik\"",
+            "1-ci kurs \"Sığorta işçisi 1 illik\"",
+            "2-ci kurs \"Sığorta işçisi 1 illik\"",
+            "3-cü kurs \"Sığorta işçisi 1 illik\"",
+            "1-ci kurs \"Sənayedə quraşdırma işləri üzrə usta 1 illik\"",
+            "2-ci kurs \"Sənayedə quraşdırma işləri üzrə usta 1 illik\"",
+            "3-cü kurs \"Sənayedə quraşdırma işləri üzrə usta 1 illik\"",
+            "1-ci kurs \"İnteryer və eksteryerin bədii tərtibatçısı 1 illik\"",
+            "2-ci kurs \"İnteryer və eksteryerin bədii tərtibatçısı 1 illik\"",
+            "3-cü kurs \"İnteryer və eksteryerin bədii tərtibatçısı 1 illik\"",
+            "1-ci kurs \"Avtomobil üzrə elektrik\"",
+            "2-ci kurs \"Avtomobil üzrə elektrik\"",
+            "3-cü kurs \"Avtomobil üzrə elektrik\"",
+            "1-ci kurs \"Bərbər-vizajist-manikürçü 1 illik\"",
+            "2-ci kurs \"Bərbər-vizajist-manikürçü 1 illik\"",
+            "3-cü kurs \"Bərbər-vizajist-manikürçü 1 illik\"",
+            "1-ci kurs \"Əməliyyatçı-mühasib 1 illik\"",
+            "2-ci kurs \"Əməliyyatçı-mühasib 1 illik\"",
+            "3-cü kurs \"Əməliyyatçı-mühasib 1 illik\"",
+            "1-ci kurs \"İnformasiya Kommunikasiya texnologiyaları üzrə texnik\"",
+            "2-ci kurs \"İnformasiya Kommunikasiya texnologiyaları üzrə texnik\"",
+            "3-cü kurs \"İnformasiya Kommunikasiya texnologiyaları üzrə texnik\"",
+            "1-ci kurs \"Binaların tikintisi və istismarı\"",
+            "2-ci kurs \"Binaların tikintisi və istismarı\"",
+            "3-cü kurs \"Binaların tikintisi və istismarı\""
         ];
 
         const SPECIALTIES_LIST = Array.from(
@@ -509,6 +598,11 @@
             return Array.isArray(recordsCache) ? recordsCache : [];
         }
 
+        function getSubjectText(record) {
+            if (!record) return "";
+            return String(record.subjectName ?? record.subject_name ?? record.subject ?? "").trim();
+        }
+
         async function loadRecordsFromSupabase() {
             isLoadingRecords = true;
             renderAdminList();
@@ -563,18 +657,24 @@
         function getScoreLevelBadge(score) {
             if (score >= 80) {
                 return {
-                    label: "Yüksək nəticə",
+                    label: "Əla",
                     classes: "bg-emerald-100 text-emerald-800 border-emerald-200"
                 };
             }
-            if (score >= 60) {
+            if (score >= 65) {
                 return {
-                    label: "Kafi nəticə",
+                    label: "Yaxşı",
+                    classes: "bg-sky-100 text-sky-800 border-sky-200"
+                };
+            }
+            if (score >= 50) {
+                return {
+                    label: "Kafi",
                     classes: "bg-amber-100 text-amber-800 border-amber-200"
                 };
             }
             return {
-                label: "Təkmilləşdirilməli",
+                label: "qeyri-kafi",
                 classes: "bg-rose-100 text-rose-800 border-rose-200"
             };
         }
@@ -800,8 +900,7 @@
             document.getElementById('teacherName').value = record.teacher || '';
             document.getElementById('attendancePercent').value = record.attendance !== '—' ? (record.attendance ?? '') : '';
             document.getElementById('inspectorName').value = record.inspector || '';
-            document.getElementById('lessonOrganization').value = record.lessonOrganization || '';
-            document.getElementById('documentPreparation').value = record.documentPreparation || '';
+            document.getElementById('subjectName').value = getSubjectText(record);
             document.getElementById('deficiencies').value = record.deficiencies || record.observations || '';
             document.getElementById('suggestions').value = record.suggestions || '';
             document.getElementById('teacherNoteInput').value = record.teacherNote || '';
@@ -837,6 +936,7 @@
                 const totalScore = calculateTotalScore(scores);
                 const rawDate = document.getElementById('monitoringDate').value.trim();
                 const specialtyVal = document.getElementById('specialtySelect').value.trim();
+                const subjectNameVal = document.getElementById('subjectName').value.trim();
 
                 const attendanceRawStr = String(document.getElementById('attendancePercent').value ?? '').replace(',', '.').trim();
                 let attendanceVal = "—";
@@ -849,19 +949,17 @@
 
                 const deficienciesVal = document.getElementById('deficiencies').value.trim();
                 const suggestionsVal = document.getElementById('suggestions').value.trim();
-                const lessonOrgVal = document.getElementById('lessonOrganization').value.trim();
-                const docPrepVal = document.getElementById('documentPreparation').value.trim();
                 const teacherNoteVal = document.getElementById('teacherNoteInput').value.trim();
 
                 const payload = {
                     date: formatDateDDMMYYYY(rawDate),
                     specialty: specialtyVal,
                     subjectOrGroup: specialtyVal,
+                    subjectName: subjectNameVal,
+                    subject_name: subjectNameVal,
                     teacher: document.getElementById('teacherName').value.trim(),
                     attendance: attendanceVal,
                     inspector: document.getElementById('inspectorName').value.trim(),
-                    lessonOrganization: lessonOrgVal,
-                    documentPreparation: docPrepVal,
                     deficiencies: deficienciesVal,
                     suggestions: suggestionsVal,
                     observations: deficienciesVal,
@@ -932,7 +1030,7 @@
             if (isLoadingRecords && getRecords().length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="11" class="py-8 px-4 text-center text-sm text-[#75686d]">
+                        <td colspan="10" class="py-8 px-4 text-center text-sm text-[#75686d]">
                             Baza məlumatları yüklənir...
                         </td>
                     </tr>
@@ -946,11 +1044,13 @@
                 if (!query) return true;
                 const formattedDate = formatDateDDMMYYYY(r.date).toLowerCase();
                 const specialty = (r.specialty || r.subjectOrGroup || '').toLowerCase();
+                const subjectName = getSubjectText(r).toLowerCase();
                 const deficiencies = (r.deficiencies || r.observations || '').toLowerCase();
                 const suggestions = (r.suggestions || '').toLowerCase();
                 return (
                     (r.teacher || '').toLowerCase().includes(query) ||
                     specialty.includes(query) ||
+                    subjectName.includes(query) ||
                     (r.inspector || '').toLowerCase().includes(query) ||
                     formattedDate.includes(query) ||
                     deficiencies.includes(query) ||
@@ -962,7 +1062,7 @@
             if (records.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="11" class="py-8 px-4 text-center text-sm text-[#75686d]">
+                        <td colspan="10" class="py-8 px-4 text-center text-sm text-[#75686d]">
                             Uyğun monitorinq qeydi tapılmadı.
                         </td>
                     </tr>
@@ -975,11 +1075,10 @@
                 const badge = getScoreLevelBadge(total);
                 const displayDate = formatDateDDMMYYYY(r.date) || "—";
                 const specialtyText = r.specialty || r.subjectOrGroup || "—";
+                const subjectText = getSubjectText(r) || "—";
                 const attendanceText = (r.attendance !== undefined && r.attendance !== "" && r.attendance !== "—")
-                    ? `${r.attendance}%`
+                    ? `${r.attendance}`
                     : "—";
-                const lessonOrgText = r.lessonOrganization && r.lessonOrganization.trim() ? r.lessonOrganization : "—";
-                const docPrepText = r.documentPreparation && r.documentPreparation.trim() ? r.documentPreparation : "—";
                 const deficienciesText = (r.deficiencies || r.observations || "").trim() || "—";
                 const suggestionsText = r.suggestions && r.suggestions.trim() ? r.suggestions : "—";
                 const teacherNoteText = r.teacherNote ? r.teacherNote.trim() : "";
@@ -1007,13 +1106,12 @@
                     <tr class="hover:bg-[#faf7f5] align-top transition text-xs">
                         <td class="py-3 px-3 font-semibold text-[#1f1a1d] whitespace-nowrap">${escapeHtml(displayDate)}</td>
                         <td class="py-3 px-3 font-medium text-[#481322] min-w-[130px] leading-snug">${escapeHtml(specialtyText)}</td>
+                        <td class="py-3 px-3 font-semibold text-[#1f1a1d] min-w-[140px] leading-snug">${escapeHtml(subjectText)}</td>
                         <td class="py-3 px-3 font-bold text-[#1f1a1d] min-w-[140px] leading-snug">
                             <div>${escapeHtml(r.teacher)}</div>
                             <div class="text-[11px] font-normal text-[#75686d] mt-0.5">Yoxlayan: ${escapeHtml(r.inspector)}</div>
                         </td>
                         <td class="py-3 px-3 text-center font-bold text-[#5c1d2e] whitespace-nowrap">${escapeHtml(attendanceText)}</td>
-                        <td class="py-3 px-3 text-[#43393d] min-w-[155px] leading-relaxed">${escapeHtml(lessonOrgText)}</td>
-                        <td class="py-3 px-3 text-[#43393d] min-w-[155px] leading-relaxed">${escapeHtml(docPrepText)}</td>
                         <td class="py-3 px-3 text-[#43393d] min-w-[165px] leading-relaxed">${escapeHtml(deficienciesText)}</td>
                         <td class="py-3 px-3 text-[#43393d] min-w-[150px] leading-relaxed">${escapeHtml(suggestionsText)}</td>
                         <td class="py-3 px-3 min-w-[180px] leading-relaxed">
@@ -1047,7 +1145,7 @@
                     </tr>
                     ${isExpanded ? `
                         <tr class="bg-[#fffdfb]">
-                            <td colspan="11" class="p-4 border-t border-b border-[#cbbab1]">
+                            <td colspan="10" class="p-4 border-t border-b border-[#cbbab1]">
                                 <div class="flex items-center justify-between mb-2.5">
                                     <span class="text-xs font-extrabold text-[#481322]">
                                         ${escapeHtml(r.teacher)} — 12 Meyar üzrə Bal Bölgüsü (Yekun: ${escapeHtml(total)} / 100)

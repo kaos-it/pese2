@@ -14,12 +14,20 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.static(__dirname));
 app.use(express.static(path.join(__dirname, 'public')));
 
+function getSubjectName(source) {
+    if (!source || typeof source !== 'object') return '';
+    return String(source.subjectName ?? source.subject_name ?? '').trim();
+}
+
 function mapDbToRecord(row) {
+    const subjectName = getSubjectName(row);
     return {
         id: row.id,
         date: row.date || '',
         specialty: row.specialty || row.subject_or_group || '',
         subjectOrGroup: row.subject_or_group || row.specialty || '',
+        subjectName,
+        subject_name: subjectName,
         teacher: row.teacher || '',
         attendance: row.attendance ?? '—',
         inspector: row.inspector || '',
@@ -36,12 +44,14 @@ function mapDbToRecord(row) {
 
 function mapRecordToDb(record) {
     const specialty = String(record.specialty || record.subjectOrGroup || '').trim();
+    const subjectName = getSubjectName(record);
     const deficiencies = String(record.deficiencies || record.observations || '').trim();
     return {
         id: Number(record.id) || Date.now(),
         date: String(record.date || '').trim(),
         specialty,
         subject_or_group: specialty,
+        subject_name: subjectName,
         teacher: String(record.teacher || '').trim(),
         attendance: record.attendance !== undefined && record.attendance !== ''
             ? String(record.attendance)

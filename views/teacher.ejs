@@ -5,46 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Müəllim Monitorinq Qeydləri</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: #f6f1ee;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top center, #fdfcfb 0%, #ede7e4 65%, #e6dfdc 100%);
             color: #1f1a1d;
-            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .brand-header-bg {
+            background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+            position: relative;
+            overflow: hidden;
         }
 
         .surface-card {
-            background-color: #fffdfb;
-            border: 1px solid #dfd4ce;
-            border-radius: 14px;
-            box-shadow: 0 2px 10px rgba(72, 19, 34, 0.04);
+            background-color: #ffffff;
+            border: 1px solid #e6ddd9;
+            border-radius: 1rem;
+            box-shadow: 0 12px 28px -6px rgba(31, 26, 29, 0.06), 0 4px 10px -3px rgba(31, 26, 29, 0.03);
         }
 
         .input-field {
             width: 100%;
-            background-color: #ffffff;
-            border: 1px solid #cbbab1;
-            border-radius: 8px;
+            background-color: #f8f6f5;
+            border: 1px solid #d8cdc7;
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.875rem;
+            font-size: 0.875rem;
             color: #1f1a1d;
             outline: none;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            transition: all 0.2s ease;
+        }
+
+        .input-field::placeholder {
+            color: #9e9296;
         }
 
         .input-field:focus {
+            outline: none;
+            background-color: #ffffff;
             border-color: #7f1d1d;
             box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.12);
         }
 
-        .btn-primary {
-            background-color: #7f1d1d;
-            color: #ffffff;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color 0.15s ease;
+        select.input-field {
             cursor: pointer;
+            background-color: #f8f6f5;
         }
 
-        .btn-primary:hover {
-            background-color: #5c1d2e;
+        .btn-primary {
+            background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 0.65rem;
+            box-shadow: 0 4px 12px rgba(72, 19, 34, 0.22);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #7f1d1d 0%, #581629 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(72, 19, 34, 0.28);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
 
         @media print {
@@ -71,216 +105,144 @@
                 overflow: visible !important;
             }
         }
-        body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: radial-gradient(circle at top center, #fdfcfb 0%, #ede7e4 65%, #e6dfdc 100%);
-    color: #1f1a1d;
-    -webkit-font-smoothing: antialiased;
-}
-
-.brand-header-bg {
-    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
-    position: relative;
-    overflow: hidden;
-}
-
-.surface-card {
-    background-color: #ffffff;
-    border: 1px solid #e6ddd9;
-    border-radius: 1rem;
-    box-shadow: 0 12px 28px -6px rgba(31, 26, 29, 0.06), 0 4px 10px -3px rgba(31, 26, 29, 0.03);
-}
-
-.input-field {
-    width: 100%;
-    background-color: #f8f6f5;
-    border: 1px solid #d8cdc7;
-    border-radius: 0.65rem;
-    padding: 0.65rem 0.875rem;
-    font-size: 0.875rem;
-    color: #1f1a1d;
-    transition: all 0.2s ease;
-}
-
-.input-field::placeholder {
-    color: #9e9296;
-}
-
-.input-field:focus {
-    outline: none;
-    background-color: #ffffff;
-    border-color: #7f1d1d;
-    box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.12);
-}
-
-select.input-field {
-    cursor: pointer;
-    background-color: #f8f6f5;
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
-    color: #ffffff;
-    font-weight: 700;
-    border-radius: 0.65rem;
-    box-shadow: 0 4px 12px rgba(72, 19, 34, 0.22);
-    transition: all 0.2s ease;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, #7f1d1d 0%, #581629 100%);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(72, 19, 34, 0.28);
-}
-
-.btn-primary:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
-@media print {
-    .no-print {
-        display: none !important;
-    }
-
-    body {
-        background: #ffffff !important;
-    }
-}
-body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #1f1a1d;
-    -webkit-font-smoothing: antialiased;
-}
-
-.brand-header-bg {
-    background: linear-gradient(135deg, #6d1924 0%, #481322 100%);
-    position: relative;
-    overflow: hidden;
-}
-
-@media print {
-    .no-print {
-        display: none !important;
-    }
-}
     </style>
-
 </head>
+<body class="min-h-screen flex flex-col">
 
-<header class="bg-[#fffdfb]/95 backdrop-blur border-b border-[#dfd4ce] sticky top-0 z-20">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
-        <div class="flex items-center gap-3">
-            <a href="/index" class="px-3.5 h-10 rounded-lg brand-header-bg flex items-center justify-center text-white font-extrabold text-xs tracking-wider shadow-xs">
-                <span class="relative z-10">LDPTM</span>
-            </a>
-            <div class="border-l border-[#dfd4ce] pl-3">
-                <h1 class="font-bold text-base sm:text-lg text-[#1f1a1d] leading-tight">İnzibati Heyət Paneli</h1>
-                <p class="text-xs text-[#7f1d1d] font-medium">Lənkəran Dövlət Peşə Təhsil Mərkəzi</p>
+    <header class="bg-[#fffdfb]/95 backdrop-blur border-b border-[#dfd4ce] sticky top-0 z-20 no-print">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <a href="/index" class="px-3.5 h-10 rounded-lg brand-header-bg flex items-center justify-center text-white font-extrabold text-xs tracking-wider shadow-xs">
+                    <span class="relative z-10">LDPTM</span>
+                </a>
+                <div class="border-l border-[#dfd4ce] pl-3">
+                    <h1 class="font-bold text-base sm:text-lg text-[#1f1a1d] leading-tight">Müəllim Monitorinq Qeydləri</h1>
+                    <p class="text-xs text-[#7f1d1d] font-medium">Lənkəran Dövlət Peşə Təhsil Mərkəzi</p>
+                </div>
             </div>
+
+            <nav class="flex items-center gap-2">
+                <a href="/admin" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-[#7f1d1d] border border-rose-200 hover:bg-rose-100 transition">
+                    İnzibati Heyət
+                </a>
+                <a href="/index" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[#dfd4ce] bg-[#fffdfb] text-[#43393d] hover:bg-[#faf7f5] transition">
+                    Ana Səhifə
+                </a>
+            </nav>
         </div>
+    </header>
 
-        <nav class="flex items-center gap-2">
-            <a href="/admin" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-[#7f1d1d] border border-rose-200 hover:bg-rose-100 transition">
-                İnzibati Heyət
-            </a>
-            <a href="/index" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[#dfd4ce] bg-[#fffdfb] text-[#43393d] hover:bg-[#faf7f5] transition">
-                Ana Səhifə
-            </a>
-        </nav>
+    <div class="flex-grow py-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <!-- Başlıq -->
+            <section class="surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#481322]">Müəllim Monitorinq Qeydləri</h2>
+                    <p class="text-xs sm:text-sm text-[#75686d] mt-1">
+                        Məlumatlar mərkəzi baza (Supabase / API) ilə sinxron işləyir və bütün cihazlarda görünür.
+                    </p>
+                </div>
+                <button type="button" id="refreshRecordsBtn"
+                    class="px-4 py-2 rounded-lg text-xs font-semibold border border-[#cbbab1] bg-white text-[#43393d] hover:bg-[#faf7f5] transition self-start sm:self-auto">
+                    Yenilə
+                </button>
+            </section>
+
+            <!-- Filtrlər -->
+            <section class="surface-card p-4 sm:p-5 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Müəllim Combobox -->
+                    <div id="teacher-filter-combobox-wrapper" class="relative">
+                        <label for="teacherSearchInput" class="block text-xs font-bold text-[#481322] mb-1.5">
+                            Müəllim üzrə axtarış
+                        </label>
+                        <input
+                            type="text"
+                            id="teacherSearchInput"
+                            autocomplete="off"
+                            placeholder="Müəllim adı seçin və ya yazın..."
+                            onfocus="openAllTeacherFilterDropdown()"
+                            oninput="filterTeacherFilterDropdown()"
+                            class="input-field py-2 px-3 text-xs"
+                        />
+                        <div
+                            id="teacher-filter-dropdown-list"
+                            class="hidden absolute z-30 mt-1 w-full max-h-60 overflow-y-auto rounded-lg border border-[#cbbab1] bg-white shadow-lg divide-y divide-[#f1eae6]"
+                        ></div>
+                    </div>
+
+                    <!-- İxtisas Seçimi -->
+                    <div>
+                        <label for="specialtyFilterSelect" class="block text-xs font-bold text-[#481322] mb-1.5">
+                            İxtisas
+                        </label>
+                        <select id="specialtyFilterSelect" onchange="renderTeacherList()" class="input-field py-2 px-3 text-xs">
+                            <option value="">Bütün ixtisaslar</option>
+                        </select>
+                    </div>
+
+                    <!-- Fənnin adına görə axtarış -->
+                    <div id="subject-filter-combobox-wrapper" class="relative">
+                        <label for="subjectSearchInput" class="block text-xs font-bold text-[#481322] mb-1.5">
+                            Fənnin adına görə axtarış
+                        </label>
+                        <input
+                            type="text"
+                            id="subjectSearchInput"
+                            autocomplete="off"
+                            placeholder="Fənn adı seçin və ya yazın..."
+                            onfocus="openAllSubjectFilterDropdown()"
+                            oninput="filterSubjectFilterDropdown()"
+                            class="input-field py-2 px-3 text-xs"
+                        />
+                        <div
+                            id="subject-filter-dropdown-list"
+                            class="hidden absolute z-30 mt-1 w-full max-h-60 overflow-y-auto rounded-lg border border-[#cbbab1] bg-white shadow-lg divide-y divide-[#f1eae6]"
+                        ></div>
+                    </div>
+
+                    <!-- Tarix Filtri -->
+                    <div>
+                        <label for="dateFilterInput" class="block text-xs font-bold text-[#481322] mb-1.5">
+                            Tarix
+                        </label>
+                        <input
+                            type="text"
+                            id="dateFilterInput"
+                            oninput="renderTeacherList()"
+                            placeholder="GG.AA.İİİİ və ya İİİİ-AA-GG"
+                            class="input-field py-2 px-3 text-xs"
+                        />
+                    </div>
+
+                    <!-- Açar söz Filtri -->
+                    <div>
+                        <label for="keywordFilterInput" class="block text-xs font-bold text-[#481322] mb-1.5">
+                            Açar söz (nöqsan, təklif, izahat)
+                        </label>
+                        <input
+                            type="text"
+                            id="keywordFilterInput"
+                            oninput="renderTeacherList()"
+                            placeholder="Açar söz daxil edin..."
+                            class="input-field py-2 px-3 text-xs"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <!-- Qeydlər Siyahısı -->
+            <main id="teacher-records-container" class="space-y-4">
+                <div class="surface-card py-8 px-4 text-center text-sm text-[#75686d]">
+                    Məlumatlar bazadan yüklənir...
+                </div>
+            </main>
+        </div>
     </div>
-</header>
-<body class="min-h-screen py-6 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto space-y-6">
-        <!-- Başlıq -->
-        <header class="surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
-            <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-[#481322]">Müəllim Monitorinq Qeydləri</h1>
-                <p class="text-xs sm:text-sm text-[#75686d] mt-1">
-                    Məlumatlar mərkəzi baza (Supabase / API) ilə sinxron işləyir və bütün cihazlarda görünür.
-                </p>
-            </div>
-            <button type="button" id="refreshRecordsBtn"
-                class="px-4 py-2 rounded-lg text-xs font-semibold border border-[#cbbab1] bg-white text-[#43393d] hover:bg-[#faf7f5] transition self-start sm:self-auto">
-                Yenilə
-            </button>
-        </header>
 
-        <!-- Filtrlər -->
-        <section class="surface-card p-4 sm:p-5 no-print">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- Müəllim Combobox -->
-                <div id="teacher-filter-combobox-wrapper" class="relative">
-                    <label for="teacherSearchInput" class="block text-xs font-bold text-[#481322] mb-1.5">
-                        Müəllim üzrə axtarış
-                    </label>
-                    <input
-                        type="text"
-                        id="teacherSearchInput"
-                        autocomplete="off"
-                        placeholder="Müəllim adı seçin və ya yazın..."
-                        onfocus="openAllTeacherFilterDropdown()"
-                        oninput="filterTeacherFilterDropdown()"
-                        class="input-field py-2 px-3 text-xs"
-                    />
-                    <div
-                        id="teacher-filter-dropdown-list"
-                        class="hidden absolute z-30 mt-1 w-full max-h-60 overflow-y-auto rounded-lg border border-[#cbbab1] bg-white shadow-lg divide-y divide-[#f1eae6]"
-                    ></div>
-                </div>
-
-                <!-- İxtisas Seçimi -->
-                <div>
-                    <label for="specialtyFilterSelect" class="block text-xs font-bold text-[#481322] mb-1.5">
-                        İxtisas
-                    </label>
-                    <select id="specialtyFilterSelect" onchange="renderTeacherList()" class="input-field py-2 px-3 text-xs">
-                        <option value="">Bütün ixtisaslar</option>
-                    </select>
-                </div>
-
-                <!-- Tarix Filtri -->
-                <div>
-                    <label for="dateFilterInput" class="block text-xs font-bold text-[#481322] mb-1.5">
-                        Tarix
-                    </label>
-                    <input
-                        type="text"
-                        id="dateFilterInput"
-                        oninput="renderTeacherList()"
-                        placeholder="GG.AA.İİİİ və ya İİİİ-AA-GG"
-                        class="input-field py-2 px-3 text-xs"
-                    />
-                </div>
-
-                <!-- Açar söz Filtri -->
-                <div>
-                    <label for="keywordFilterInput" class="block text-xs font-bold text-[#481322] mb-1.5">
-                        Açar söz (nöqsan, təklif, izahat)
-                    </label>
-                    <input
-                        type="text"
-                        id="keywordFilterInput"
-                        oninput="renderTeacherList()"
-                        placeholder="Açar söz daxil edin..."
-                        class="input-field py-2 px-3 text-xs"
-                    />
-                </div>
-            </div>
-        </section>
-
-        <!-- Qeydlər Siyahısı -->
-        <main id="teacher-records-container" class="space-y-4">
-            <div class="surface-card py-8 px-4 text-center text-sm text-[#75686d]">
-                Məlumatlar bazadan yüklənir...
-            </div>
-        </main>
-    </div>
-
+    <footer class="bg-[#fffdfb]/95 border-t border-[#dfd4ce] py-4 text-center text-xs text-[#75686d] no-print">
+        Lənkəran Dövlət Peşə Təhsil Mərkəzi &copy; 2026
+    </footer>
 
     <script>
         const API_BASE = '/api/records';
@@ -311,6 +273,11 @@ body {
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function getSubjectText(record) {
+            if (!record || typeof record !== 'object') return '';
+            return String(record.subjectName ?? record.subject_name ?? record.subject ?? '').trim();
         }
 
         function formatDateDDMMYYYY(rawDate) {
@@ -351,27 +318,26 @@ body {
         }
 
         function getScoreLevelBadge(score) {
-            const numericScore = Number(score);
-            if (Number.isNaN(numericScore)) {
+            if (score >= 80) {
                 return {
-                    label: "Nəticə yoxdur",
-                    classes: "bg-slate-100 text-slate-700 border-slate-200"
-                };
-            }
-            if (numericScore >= 80) {
-                return {
-                    label: "Yüksək nəticə",
+                    label: "Əla",
                     classes: "bg-emerald-100 text-emerald-800 border-emerald-200"
                 };
             }
-            if (numericScore >= 60) {
+            if (score >= 65) {
                 return {
-                    label: "Kafi nəticə",
+                    label: "Yaxşı",
+                    classes: "bg-sky-100 text-sky-800 border-sky-200"
+                };
+            }
+            if (score >= 50) {
+                return {
+                    label: "Kafi",
                     classes: "bg-amber-100 text-amber-800 border-amber-200"
                 };
             }
             return {
-                label: "Təkmilləşdirilməli",
+                label: "qeyri-kafi",
                 classes: "bg-rose-100 text-rose-800 border-rose-200"
             };
         }
@@ -431,6 +397,19 @@ body {
 
         function getTeacherFilterNames() {
             return getMergedTeachersList(getRecords());
+        }
+
+        function getSubjectFilterNames() {
+            const mapByKey = new Map();
+            getRecords().forEach(r => {
+                const subject = getSubjectText(r).replace(/\s+/g, ' ');
+                if (!subject) return;
+                const key = subject.toLocaleLowerCase('az');
+                if (!mapByKey.has(key)) {
+                    mapByKey.set(key, subject);
+                }
+            });
+            return Array.from(mapByKey.values()).sort((a, b) => a.localeCompare(b, 'az'));
         }
 
         function renderTeacherFilterDropdownItems(filterText = '') {
@@ -495,11 +474,79 @@ body {
             renderTeacherList();
         }
 
+        function renderSubjectFilterDropdownItems(filterText = '') {
+            const listEl = document.getElementById('subject-filter-dropdown-list');
+            if (!listEl) return;
+
+            const query = String(filterText || '').toLocaleLowerCase('az').trim();
+            const matches = getSubjectFilterNames().filter(name =>
+                !query || name.toLocaleLowerCase('az').includes(query)
+            );
+
+            const allOptionHtml = `
+                <button type="button"
+                    data-filter-subject=""
+                    class="subject-filter-option w-full text-left px-3.5 py-2 text-xs font-semibold text-[#7f1d1d] bg-rose-50/50 hover:bg-rose-50 transition">
+                    Bütün fənlər
+                </button>
+            `;
+
+            const itemsHtml = matches.length === 0
+                ? `
+                    <div class="px-3.5 py-2.5 text-xs text-[#75686d] italic">
+                        Uyğun fənn adı tapılmadı.
+                    </div>
+                `
+                : matches.map(name => `
+                    <button type="button"
+                        data-filter-subject="${escapeTeacherHtml(name)}"
+                        class="subject-filter-option w-full text-left px-3.5 py-2 text-xs font-medium text-[#1f1a1d] hover:bg-rose-50 hover:text-[#7f1d1d] transition">
+                        ${escapeTeacherHtml(name)}
+                    </button>
+                `).join('');
+
+            listEl.innerHTML = allOptionHtml + itemsHtml;
+
+            listEl.querySelectorAll('.subject-filter-option').forEach(btn => {
+                btn.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    const inputEl = document.getElementById('subjectSearchInput');
+                    if (inputEl) inputEl.value = btn.getAttribute('data-filter-subject') || '';
+                    listEl.classList.add('hidden');
+                    renderTeacherList();
+                });
+            });
+        }
+
+        function openAllSubjectFilterDropdown() {
+            const listEl = document.getElementById('subject-filter-dropdown-list');
+            if (!listEl) return;
+
+            renderSubjectFilterDropdownItems('');
+            listEl.classList.remove('hidden');
+        }
+
+        function filterSubjectFilterDropdown() {
+            const inputEl = document.getElementById('subjectSearchInput');
+            const listEl = document.getElementById('subject-filter-dropdown-list');
+            if (!inputEl || !listEl) return;
+
+            renderSubjectFilterDropdownItems(inputEl.value);
+            listEl.classList.remove('hidden');
+            renderTeacherList();
+        }
+
         document.addEventListener('click', (e) => {
-            const wrapper = document.getElementById('teacher-filter-combobox-wrapper');
-            const listEl = document.getElementById('teacher-filter-dropdown-list');
-            if (wrapper && listEl && !wrapper.contains(e.target)) {
-                listEl.classList.add('hidden');
+            const teacherWrapper = document.getElementById('teacher-filter-combobox-wrapper');
+            const teacherListEl = document.getElementById('teacher-filter-dropdown-list');
+            if (teacherWrapper && teacherListEl && !teacherWrapper.contains(e.target)) {
+                teacherListEl.classList.add('hidden');
+            }
+
+            const subjectWrapper = document.getElementById('subject-filter-combobox-wrapper');
+            const subjectListEl = document.getElementById('subject-filter-dropdown-list');
+            if (subjectWrapper && subjectListEl && !subjectWrapper.contains(e.target)) {
+                subjectListEl.classList.add('hidden');
             }
         });
 
@@ -595,6 +642,7 @@ body {
 
             const teacherQuery = (document.getElementById('teacherSearchInput')?.value || '').toLocaleLowerCase('az').trim();
             const specialtyQuery = (document.getElementById('specialtyFilterSelect')?.value || '').toLocaleLowerCase('az').trim();
+            const subjectQuery = (document.getElementById('subjectSearchInput')?.value || '').toLocaleLowerCase('az').trim();
             const dateQuery = (document.getElementById('dateFilterInput')?.value || '').trim();
             const normalizedDateQuery = formatDateDDMMYYYY(dateQuery).toLocaleLowerCase('az');
             const keywordQuery = (document.getElementById('keywordFilterInput')?.value || '').toLocaleLowerCase('az').trim();
@@ -602,12 +650,14 @@ body {
             const records = getRecords().filter(r => {
                 const displayDate = formatDateDDMMYYYY(r.date).toLocaleLowerCase('az');
                 const specialtyText = (r.specialty || r.subjectOrGroup || '').toLocaleLowerCase('az');
+                const subjectText = getSubjectText(r).toLocaleLowerCase('az');
                 const deficienciesText = (r.deficiencies || r.observations || '').toLocaleLowerCase('az');
                 const suggestionsText = (r.suggestions || '').toLocaleLowerCase('az');
                 const teacherNoteText = (r.teacherNote || '').toLocaleLowerCase('az');
 
                 const matchesTeacher = !teacherQuery || (r.teacher || '').toLocaleLowerCase('az').includes(teacherQuery);
                 const matchesSpecialty = !specialtyQuery || specialtyText.includes(specialtyQuery);
+                const matchesSubject = !subjectQuery || subjectText.includes(subjectQuery);
                 const matchesDate = !dateQuery ||
                     displayDate.includes(normalizedDateQuery) ||
                     displayDate.includes(dateQuery.toLocaleLowerCase('az'));
@@ -615,10 +665,11 @@ body {
                     deficienciesText.includes(keywordQuery) ||
                     suggestionsText.includes(keywordQuery) ||
                     teacherNoteText.includes(keywordQuery) ||
+                    subjectText.includes(keywordQuery) ||
                     (r.lessonOrganization || '').toLocaleLowerCase('az').includes(keywordQuery) ||
                     (r.documentPreparation || '').toLocaleLowerCase('az').includes(keywordQuery);
 
-                return matchesTeacher && matchesSpecialty && matchesDate && matchesKeyword;
+                return matchesTeacher && matchesSpecialty && matchesSubject && matchesDate && matchesKeyword;
             });
 
             if (records.length === 0) {
@@ -635,11 +686,10 @@ body {
                 const badge = getScoreLevelBadge(total);
                 const displayDate = formatDateDDMMYYYY(r.date) || "—";
                 const specialtyText = r.specialty || r.subjectOrGroup || "—";
+                const subjectDisplayText = getSubjectText(r) || "—";
                 const attendanceText = (r.attendance !== undefined && r.attendance !== "" && r.attendance !== "—")
-                    ? `${r.attendance}%`
+                    ? `${r.attendance}`
                     : "—";
-                const lessonOrgText = r.lessonOrganization && r.lessonOrganization.trim() ? r.lessonOrganization : "—";
-                const docPrepText = r.documentPreparation && r.documentPreparation.trim() ? r.documentPreparation : "—";
                 const deficienciesText = (r.deficiencies || r.observations || "").trim() || "—";
                 const suggestionsText = r.suggestions && r.suggestions.trim() ? r.suggestions : "—";
                 const teacherNoteText = r.teacherNote ? r.teacherNote.trim() : "";
@@ -667,10 +717,9 @@ body {
                                     <tr class="bg-[#481322] text-white text-xs font-bold">
                                         <th class="py-3 px-3 whitespace-nowrap">Tarix</th>
                                         <th class="py-3 px-3 whitespace-nowrap">İxtisas</th>
+                                        <th class="py-3 px-3 whitespace-nowrap">Fənnin adı</th>
                                         <th class="py-3 px-3 whitespace-nowrap">Müəllim adı</th>
-                                        <th class="py-3 px-3 text-center whitespace-nowrap">Davamiyyət</th>
-                                        <th class="py-3 px-3 whitespace-nowrap">Dərsin təşkili</th>
-                                        <th class="py-3 px-3 whitespace-nowrap">Sənədlərin hazırlığı</th>
+                                        <th class="py-3 px-3 text-center">Dərsdə iştirak etməyən tələbə sayı</th>
                                         <th class="py-3 px-3 whitespace-nowrap">Nöqsanlar</th>
                                         <th class="py-3 px-3 whitespace-nowrap">Təkliflər</th>
                                         <th class="py-3 px-3 text-center whitespace-nowrap">12 Meyar</th>
@@ -682,13 +731,12 @@ body {
                                     <tr class="hover:bg-[#faf7f5] align-top transition">
                                         <td class="py-3 px-3 font-semibold text-[#1f1a1d] whitespace-nowrap">${escapeTeacherHtml(displayDate)}</td>
                                         <td class="py-3 px-3 font-medium text-[#481322] min-w-[130px] leading-snug">${escapeTeacherHtml(specialtyText)}</td>
+                                        <td class="py-3 px-3 font-semibold text-[#1f1a1d] min-w-[140px] leading-snug">${escapeTeacherHtml(subjectDisplayText)}</td>
                                         <td class="py-3 px-3 font-bold text-[#1f1a1d] min-w-[140px] leading-snug">
                                             <div>${escapeTeacherHtml(r.teacher)}</div>
                                             <div class="text-[11px] font-normal text-[#75686d] mt-0.5">Yoxlayan: ${escapeTeacherHtml(r.inspector)}</div>
                                         </td>
                                         <td class="py-3 px-3 text-center font-bold text-[#5c1d2e] whitespace-nowrap">${escapeTeacherHtml(attendanceText)}</td>
-                                        <td class="py-3 px-3 text-[#43393d] min-w-[155px] leading-relaxed">${escapeTeacherHtml(lessonOrgText)}</td>
-                                        <td class="py-3 px-3 text-[#43393d] min-w-[155px] leading-relaxed">${escapeTeacherHtml(docPrepText)}</td>
                                         <td class="py-3 px-3 text-[#43393d] min-w-[165px] leading-relaxed">${escapeTeacherHtml(deficienciesText)}</td>
                                         <td class="py-3 px-3 text-[#43393d] min-w-[150px] leading-relaxed">${escapeTeacherHtml(suggestionsText)}</td>
                                         <td class="py-3 px-3 text-center whitespace-nowrap">
@@ -727,7 +775,7 @@ body {
                                     </tr>
                                     ${isExpanded ? `
                                         <tr class="bg-[#fffdfb]">
-                                            <td colspan="11" class="p-4 border-t border-b border-[#cbbab1]">
+                                            <td colspan="10" class="p-4 border-t border-b border-[#cbbab1]">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <span class="text-xs font-extrabold text-[#481322]">
                                                         ${escapeTeacherHtml(r.teacher)} — 12 Meyar üzrə Bal Bölgüsü (Yekun: ${escapeTeacherHtml(total)} / 100)
@@ -759,10 +807,16 @@ body {
             renderTeacherList();
             populateSpecialtySelect('specialtyFilterSelect', 'Bütün ixtisaslar');
 
-            const listEl = document.getElementById('teacher-filter-dropdown-list');
-            if (listEl && !listEl.classList.contains('hidden')) {
+            const teacherListEl = document.getElementById('teacher-filter-dropdown-list');
+            if (teacherListEl && !teacherListEl.classList.contains('hidden')) {
                 const currentVal = document.getElementById('teacherSearchInput')?.value || '';
                 renderTeacherFilterDropdownItems(currentVal);
+            }
+
+            const subjectListEl = document.getElementById('subject-filter-dropdown-list');
+            if (subjectListEl && !subjectListEl.classList.contains('hidden')) {
+                const currentSubjectVal = document.getElementById('subjectSearchInput')?.value || '';
+                renderSubjectFilterDropdownItems(currentSubjectVal);
             }
         }
 
@@ -828,6 +882,7 @@ body {
 
             populateSpecialtySelect('specialtyFilterSelect', 'Bütün ixtisaslar');
             renderTeacherFilterDropdownItems('');
+            renderSubjectFilterDropdownItems('');
             renderTeacherList();
             await fetchRecordsFromSupabase();
         });
